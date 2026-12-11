@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "name": "blank",
+  "metadata_fields": [],
+  "required_filters": {},
+  "entity_types": [],
+  "relation_types": [],
+  "retrieval": {
+    "mode": "hybrid",
+    "top_k": 5,
+    "candidate_count": 20,
+    "rerank_enabled": false,
+    "rerank_model": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1"
+  },
+  "prompt": "",
+  "refusal": "",
+  "require_citations": true,
+  "review_rules": {},
+  "task_rules": {}
+}

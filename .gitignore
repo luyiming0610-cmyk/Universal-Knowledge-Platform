@@ -1,0 +1,61 @@
+
+# Python environment
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.ruff_cache/
+
+# Credentials
+.env
+.env.*
+!.env.example
+!.env.docker.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Runtime databases
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.db
+*.db-wal
+*.db-shm
+
+# Knowledge and model data
+models/
+vector_db/
+documents/
+knowledge_bases/
+wiki_data/
+
+# Runtime and backup files
+logs/
+run/
+tool/
+backups/
+exports/
+.maintenance
+.restore-*/
+*.log
+*.bak
+
+# Temporary development scripts
+repair_*.py
+finish_*.py
+upgrade_*.py
+acceptance_*.py
+!acceptance_v1_final.py
+
+# Temporary review files
+v1_backend_review.txt
+v1_final_review.txt
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

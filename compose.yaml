@@ -1,0 +1,50 @@
+name: universal-knowledge
+
+services:
+
+  knowledge:
+
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: universal-knowledge-platform:1.0
+
+    init: true
+
+    restart: unless-stopped
+
+    stop_grace_period: 90s
+
+    ports:
+      - "127.0.0.1:18501:8501"
+
+    environment:
+      UKP_DATA_DIR: /data
+      UKP_VAULT_ROOTS: /vaults
+
+      DEEPSEEK_API_KEY: ${DEEPSEEK_API_KEY:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_API_BASE: ${LLM_API_BASE:-}
+      LLM_MODEL: ${LLM_MODEL:-deepseek-flash}
+
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+
+      UKP_REGISTRATION_MODE: ${UKP_REGISTRATION_MODE:-admin-only}
+
+      MCP_API_TOKEN: ${MCP_API_TOKEN:-}
+      MCP_ALLOWED_BASES: ${MCP_ALLOWED_BASES:-default}
+
+      HF_HUB_DISABLE_TELEMETRY: "1"
+      ANONYMIZED_TELEMETRY: "false"
+
+    volumes:
+      - knowledge_data:/data
+      - knowledge_vaults:/vaults
+
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  knowledge_data:
+  knowledge_vaults:

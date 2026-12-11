@@ -1,0 +1,22 @@
+[
+  {
+    "question": "GR-500工业机器人的最大负载是多少？",
+    "expected_sources": ["demo_product.md"]
+  },
+  {
+    "question": "员工请假需要提前多久提交审批？",
+    "expected_sources": ["demo_policy.md", "knowledge.txt"]
+  },
+  {
+    "question": "软件开发使用什么测试框架？",
+    "expected_sources": ["demo_development.md"]
+  },
+  {
+    "question": "所有机器人产品的通用质保期限是多少？",
+    "expected_sources": ["knowledge.txt"]
+  },
+  {
+    "question": "软件后端采用哪些技术和数据库？",
+    "expected_sources": ["demo_development.md", "knowledge.txt"]
+  }
+]

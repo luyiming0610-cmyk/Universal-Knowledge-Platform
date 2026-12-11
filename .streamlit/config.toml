@@ -1,0 +1,43 @@
+[theme]
+
+base = "light"
+
+primaryColor = "#292926"
+
+backgroundColor = "#FAF9F6"
+
+secondaryBackgroundColor = "#F0EDE6"
+
+textColor = "#292926"
+
+font = "sans-serif"
+
+baseRadius = "1rem"
+
+buttonRadius = "full"
+
+borderColor = "#E0DDD5"
+
+showWidgetBorder = false
+
+linkColor = "#686660"
+
+[theme.sidebar]
+
+backgroundColor = "#F0EDE6"
+
+secondaryBackgroundColor = "#E8E5DD"
+
+textColor = "#292926"
+
+borderColor = "#E0DDD5"
+
+baseRadius = "1rem"
+
+[client]
+
+toolbarMode = "minimal"
+
+[browser]
+
+gatherUsageStats = false
