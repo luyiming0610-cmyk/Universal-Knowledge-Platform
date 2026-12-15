@@ -1,534 +1,107 @@
-
 # Universal Knowledge Platform (UKP)
 
-A configurable, self-hosted knowledge infrastructure platform
-for AI applications, enterprise knowledge management and
-external AI agents.
+Self-hosted RAG workbench with knowledge lifecycle governance and MCP tool access.
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
-![Python](https://img.shields.io/badge/Python-3.12-blue)
-![FastAPI](https://img.shields.io/badge/FastAPI-Backend-blue)
-![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-blue)
-![Docker](https://img.shields.io/badge/Docker-Deployment-blue)
-![MCP](https://img.shields.io/badge/MCP-Integration-blue)
+[![Engineering CI](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/ci.yml)
+[![Container CI](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/container.yml/badge.svg)](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/container.yml)
 
-## Overview
+**Development status:** V1.1 hardening in progress. The last published release is V1.0.0. Workflow badges report GitHub's actual status; they are not a release assertion.
 
-Universal Knowledge Platform is an independently developed
-knowledge infrastructure project designed to support reusable,
-configurable and domain-independent AI applications.
+## Problem
 
-Unlike a conventional document-based RAG chatbot, UKP combines
-knowledge retrieval, evidence-grounded generation, knowledge
-governance, lifecycle management, configurable retrieval policies,
-background tasks and external agent integration.
+Document Q&A needs exact identifier lookup as well as semantic retrieval. Users also need to trace a retrieved answer to source text, review extracted knowledge, and manage the effects of changing documents.
 
-The platform is designed to accommodate different business
-domains through knowledge bases and configurable profiles,
-rather than hard-coded industry-specific logic.
-
-![Workbench](docs/screenshots/01-workbench.png)
-
-## Core Features
-
-| Module | Capabilities |
-|---|---|
-| Knowledge Management | Multiple knowledge bases, document ingestion, metadata and incremental indexing |
-| Hybrid Retrieval | Dense vector retrieval, BM25 keyword retrieval and Reciprocal Rank Fusion |
-| Adaptive RAG | Evidence-aware retrieval strategy selection and configurable candidate limits |
-| Intelligent Q&A | Evidence-grounded answers, citations, conversation history and insufficient-evidence handling |
-| Chat Attachments | Temporary document processing without automatic ingestion into shared knowledge bases |
-| Knowledge Wiki | Structured knowledge compilation and source-linked knowledge records |
-| Knowledge Graph | Entity relationships, dependencies and knowledge impact analysis |
-| Knowledge Governance | Human review, approval, conflict candidates and revalidation |
-| Knowledge Lifecycle | Source fingerprinting, revision history, invalidation and restoration |
-| Knowledge Profiles | Configurable retrieval policies, metadata filters, prompts and review rules |
-| Retrieval Evaluation | Algorithm comparison using quality and latency metrics |
-| Task Center | Background task execution, status tracking, retry and recovery |
-| Access Control | Authentication, role-based access and knowledge-base permissions |
-| Obsidian Integration | Vault registration, Markdown synchronization and export |
-| MCP Integration | Scoped read-only knowledge access for external AI agents |
-| Deployment | Windows service scripts, Docker and persistent storage |
-| Backup and Recovery | Offline backups, checksum validation and restoration |
-
-## System Architecture
+## Architecture and approach
 
 ```mermaid
 flowchart TD
-    User[User / Administrator] --> UI[Streamlit Workspace]
-    Agent[External AI Agent] --> MCP[MCP Server]
-    UI --> API[FastAPI Service]
-    MCP --> API
-
-    API --> AUTH[Authentication and Access Control]
-    AUTH --> RAG[Retrieval and RAG Engine]
-    AUTH --> GOV[Knowledge Governance]
-    AUTH --> TASK[Background Task Center]
-
-    RAG --> VECTOR[Dense Vector Retrieval]
-    RAG --> BM25[BM25 Keyword Retrieval]
-    VECTOR --> FUSION[RRF Fusion]
-    BM25 --> FUSION
-    FUSION --> ADAPT[Adaptive Retrieval]
-    ADAPT --> LLM[Configured Language Model]
-
-    GOV --> WIKI[Knowledge Wiki]
-    GOV --> GRAPH[Knowledge Graph]
-    GOV --> VERSION[Revision and Dependency Tracking]
-
-    TASK --> INDEX[Incremental Indexing]
-    TASK --> EVAL[Retrieval Evaluation]
-
-    VECTOR --> CHROMA[(ChromaDB)]
-    GOV --> SQLITE[(SQLite)]
-    AUTH --> SQLITE
-    TASK --> SQLITE
-    INDEX --> DOCS[(Source Documents)]
+    UI[Streamlit workbench] --> API[FastAPI]
+    MCP[Read-only MCP tools] --> API
+    API --> AUTH[Access policies and knowledge-base grants]
+    AUTH --> R[Query-aware retrieval]
+    R --> V[Dense vector search]
+    R --> B[BM25 keyword search]
+    V --> F[RRF and optional cross-encoder]
+    B --> F
+    F --> Q[Citation-checked Q&A]
+    V --> C[(ChromaDB)]
+    AUTH --> G[Human-reviewed knowledge records]
+    G --> S[(SQLite: revisions and dependencies)]
 ```
 
-## Retrieval Pipeline
+- **Query-Aware Hybrid Retrieval & Rule Routing:** a regular expression detects identifiers, email addresses and long numbers for keyword-first routing. Short queries increase the keyword weight; other queries use a higher vector weight. Sparse keyword results can trigger one bounded vector fallback. RRF combines rankings, and cross-encoder reranking is optional. This is a rule-driven approach, not a learned confidence model.
+- **Human-reviewed knowledge lifecycle management:** source-linked knowledge records, manual review, revision history and dependency invalidation markers. Approved Wiki evidence is mapped back to the source chunks before retrieval fusion.
+- **Citation-checked RAG and MCP:** context-constrained generation, citation ID checks, refusal when retrieval produces no evidence, and scoped read-only MCP tools for external applications. Retrieval does not require a generative LLM API.
 
-```mermaid
-flowchart LR
-    Q[User Query] --> P[Knowledge Profile]
-    P --> A[Strategy Selection]
-    A --> V[Vector Search]
-    A --> B[BM25 Search]
-    V --> R[RRF Fusion]
-    B --> R
-    R --> E[Evidence Selection]
-    E --> G[Grounded Generation]
-    G --> C[Answer with Citations]
-```
+## Reproducible evaluation
 
-Supported retrieval modes:
+The original V1 evaluation used four documents and five questions. The original corpus was not published with that release, all reported retrieval modes tied on the quality metrics, and the latency measurements were from a local demonstration. See the [original release](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/releases/tag/v1.0.0) for the historical results, not a comparative benchmark.
 
-- Vector retrieval
-- Keyword retrieval
-- Hybrid retrieval
-- Adaptive retrieval
-- Optional cross-encoder reranking
+The V1.1 benchmark will publish a fixed corpus, 80 internally constructed questions with a held-out split, per-case outputs and a machine-readable manifest. No new metric is asserted until a real-model run has completed. CI smoke checks and model benchmarks are distinct.
 
-Retrieval can operate independently of a language model API.
-An external model is required for generative question answering
-and automatic knowledge compilation.
+## Current limitations
 
-## Knowledge Lifecycle
+- Currently validates citation IDs only; claim-level verification is planned for V1.2. A valid citation ID is not proof that its source supports a statement.
+- Rule routing and evidence fusion are not learned confidence estimation. Retrieval can return irrelevant text, even for an unanswerable query.
+- Knowledge lifecycle management is human-reviewed. SQLite and ChromaDB do not share an atomic transaction; index consistency under failures is a future engineering focus.
+- The system is a single-instance engineering prototype for local or self-hosted use. No production security audit or external-corpus generalization claim has been made.
+- Generation and knowledge extraction send configured context to an external model provider if one is used. The full privacy inventory and retention controls are being implemented for V1.1.
 
-```mermaid
-flowchart LR
-    D[Source Document] --> F[Fingerprint and Revision]
-    F --> K[Knowledge Compilation]
-    K --> R[Human Review]
-    R --> A[Approved Knowledge]
-    A --> G[Knowledge Graph]
-    F --> U[Source Update]
-    U --> I[Impact Analysis]
-    I --> V[Revalidation]
-    V --> A
-```
+## Quick start
 
-Knowledge records are associated with source evidence and
-revision history. Source changes can trigger invalidation and
-dependency impact analysis.
-
-Human review is used to distinguish approved knowledge from
-unverified candidates.
-
-## Technology Stack
-
-| Layer | Technologies |
-|---|---|
-| Language | Python 3.12 |
-| Frontend | Streamlit, Pandas, custom CSS |
-| Backend | FastAPI, Uvicorn, Pydantic |
-| AI Framework | LangChain |
-| Vector Storage | ChromaDB |
-| Structured Storage | SQLite |
-| Embeddings | Multilingual Sentence Transformers |
-| Keyword Retrieval | BM25, Jieba |
-| Retrieval Fusion | Reciprocal Rank Fusion |
-| Reranking | Optional Cross-Encoder |
-| LLM | Configurable API, including DeepSeek |
-| Knowledge Integration | Markdown, Obsidian |
-| Agent Integration | Model Context Protocol |
-| Deployment | Docker, Docker Compose, PowerShell |
-| Testing | Python unittest, FastAPI TestClient |
-
-## Product Demonstration
-
-### Authentication
-
-![Authentication](docs/screenshots/02-authentication.png)
-
-### Knowledge Base Management
-
-Document ingestion, indexing, metadata management and
-knowledge base administration.
-
-![Knowledge Management](docs/screenshots/03-knowledge-management.png)
-
-### Evidence-Grounded Question Answering
-
-The following example demonstrates source-grounded answering
-when product-specific information conflicts with general policy.
-
-The system identifies insufficient evidence instead of inventing
-a rule for resolving the inconsistency.
-
-![Intelligent Chat](docs/screenshots/04-intelligent-chat.png)
-
-### Knowledge Retrieval
-
-![Retrieval](docs/screenshots/05-hybrid-retrieval.png)
-
-### Knowledge Graph
-
-![Knowledge Graph](docs/screenshots/06-knowledge-graph.png)
-
-### Knowledge Governance
-
-![Governance](docs/screenshots/07-knowledge-governance.png)
-
-### Retrieval Evaluation
-
-![Evaluation](docs/screenshots/08b-retrieval-evaluation.png)
-
-### Background Tasks
-
-![Task Center](docs/screenshots/09-task-center.png)
-
-### Knowledge Revision Management
-
-![Knowledge Versions](docs/screenshots/11-knowledge-versions.png)
-
-### Configurable Knowledge Profiles
-
-![Knowledge Profile](docs/screenshots/12-knowledge-profile.png)
-
-### External Agent Integration
-
-UKP exposes scoped, read-only knowledge retrieval capabilities
-through MCP.
-
-The following screenshots demonstrate a ChatGPT integration
-retrieving product information from the knowledge base.
-
-![MCP Integration](docs/screenshots/13a-mcp-integration.png)
-
-![MCP Query](docs/screenshots/13b-mcp-query-result.png)
-
-### Docker Deployment
-
-![Docker Deployment](docs/screenshots/10-docker-deployment.png)
-
-## Retrieval Evaluation Results
-
-The following results were obtained from a small demonstration
-dataset containing four source documents and five evaluation
-questions, with K set to 2.
-
-| Mode | Recall@2 | Precision@2 | MRR | Hit Rate | NDCG@2 | Mean Latency |
-|---|---:|---:|---:|---:|---:|---:|
-| Vector | 1.00 | 0.70 | 1.00 | 1.00 | 1.00 | 91.99 ms |
-| Keyword | 1.00 | 0.70 | 1.00 | 1.00 | 1.00 | 165.60 ms |
-| Hybrid | 1.00 | 0.70 | 1.00 | 1.00 | 1.00 | 26.31 ms |
-| Adaptive | 1.00 | 0.70 | 1.00 | 1.00 | 1.00 | 50.96 ms |
-
-These results demonstrate the evaluation pipeline on a small
-controlled corpus. They are not production-scale benchmarks.
-
-All four retrieval modes achieved the same quality metrics in
-this particular run. Latency measurements may be influenced by
-model initialization, caching and the execution environment.
-
-## Quick Start
-
-### Requirements
-
-- Python 3.12
-- Windows PowerShell for local service scripts
-- Docker and Docker Compose for container deployment
-- Internet access for the initial embedding model download,
-  unless a compatible model is already cached
-
-### Local Installation
+Python 3.12 is required. Initial embedding model use requires a download or a compatible local cache.
 
 ```powershell
 git clone https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform.git
 cd Universal-Knowledge-Platform
-
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-
 python -m pip install -r requirements.txt
-```
-
-Initialize the first administrator:
-
-```powershell
 python -m core.auth init-admin --username admin
-```
-
-Set a password when prompted. No default administrator
-password is provided.
-
-Start the platform:
-
-```powershell
 powershell -ExecutionPolicy Bypass -File .\start.ps1
 ```
 
-Check services:
+No default administrator password is provided. The local workbench runs on `http://127.0.0.1:8501`; API documentation is at `http://127.0.0.1:8000/docs`. Use `status.ps1` and `stop.ps1` to inspect and stop services. For Docker, persistent volumes and offline backup instructions, see [DEPLOYMENT.md](DEPLOYMENT.md).
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\status.ps1
-```
+Set the configured LLM provider credentials in the process environment only when generation is required. Do not commit credentials, runtime databases or private knowledge documents.
 
-Stop services:
+## MCP tools
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\stop.ps1
-```
-
-### Local Service Endpoints
-
-| Service | Address |
-|---|---|
-| Streamlit Workspace | http://127.0.0.1:8501 |
-| FastAPI | http://127.0.0.1:8000 |
-| API Documentation | http://127.0.0.1:8000/docs |
-| Optional MCP HTTP | http://127.0.0.1:8001/mcp |
-
-### Language Model Configuration
-
-To enable generative question answering, configure the
-appropriate model API credentials in the process environment.
-
-For PowerShell:
-
-```powershell
-$env:DEEPSEEK_API_KEY = [System.Net.NetworkCredential]::new("", (Read-Host "API Key" -AsSecureString)).Password
-```
-
-Restart the platform after configuring the environment.
-
-Retrieval and document indexing can operate without a
-paid language model API.
-
-### Registration
-
-Administrator-managed accounts are the default.
-
-Optional self-registration can be enabled before starting
-the platform:
-
-```powershell
-$env:UKP_REGISTRATION_MODE = "open"
-```
-
-New users receive restricted Viewer accounts and require
-administrator-granted knowledge base access.
-
-### Docker Deployment
-
-```powershell
-Copy-Item .env.docker.example .env.docker
-
-docker compose --env-file .env.docker build
-
-docker compose --env-file .env.docker run --rm --no-deps --entrypoint python knowledge -m core.auth init-admin --username admin
-
-docker compose --env-file .env.docker up -d
-
-docker compose --env-file .env.docker ps
-```
-
-Open:
-
-http://127.0.0.1:18501
-
-Docker uses an independent persistent data volume.
-Existing Windows knowledge bases and user accounts are not
-automatically migrated into the container.
-
-The supplied Docker configuration binds the web interface
-to the local host. API and MCP services remain internal to
-the container.
-
-See [DEPLOYMENT.md](DEPLOYMENT.md) for more details.
-
-## MCP Integration
-
-Initialize an administrator and issue a read-only service
-credential scoped to a knowledge base:
+Initialize an administrator, then issue a scoped service credential:
 
 ```powershell
 python -m core.auth issue-service --username admin --knowledge-base default
 ```
 
-Set the returned credential as `MCP_API_TOKEN` in the
-process environment before starting the platform.
+Set `MCP_API_TOKEN` in the environment before starting the service. The MCP tools are `list_knowledge_bases` and `search_knowledge`. Remote use requires secure connectivity and appropriate client configuration.
 
-The MCP service is optional. The platform can operate
-independently without MCP credentials.
-
-Remote integrations require additional secure connectivity
-and appropriate client configuration.
-
-Never commit service tokens or API credentials.
-
-## Backup and Recovery
-
-V1.0 uses offline backups rather than live database copying.
-
-Stop all platform services and other data writers before
-creating or restoring backups.
-
-```powershell
-python -m core.backup create
-python -m core.backup list
-python -m core.backup verify BACKUP_ID
-python -m core.backup restore BACKUP_ID
-```
-
-Backups include source documents, structured knowledge data,
-vector indexes and relevant application databases.
-
-Recovery requires explicit local execution.
-
-Restoration revokes existing sessions and service credentials.
-Users must sign in again, and MCP credentials must be reissued.
-
-## Testing and Validation
-
-Run the isolated core regression suite:
+## Tests
 
 ```powershell
 python acceptance_v1_final.py
 ```
 
-Development validation completed:
+Run CI tests in an isolated `UKP_DATA_DIR`, not in a personal knowledge directory. See the workflow definitions for the exact commands and check scope. Model evaluation is not implied by the offline regression suite.
 
-- Python syntax checks
-- Dependency consistency checks
-- Six core regression tests passed
-- Knowledge graph cycle protection
-- Task idempotency and restart recovery
-- Authentication and knowledge base access checks
-- Offline file and SQLite database restoration
-- Windows service startup and health checks
-- Docker image build and container health checks
-- Demonstration retrieval evaluation
-- Evidence-grounded question answering
+## Other built-in features
 
-The project is a V1.0 engineering prototype.
+<details>
+<summary>Document management, conversations, profiles, background tasks and backups</summary>
 
-Large-scale retrieval benchmarks, production security
-assessment, complete end-to-end registration and attachment
-validation, and container persistence testing remain areas
-for further validation.
+- Multi-format document ingestion, metadata and knowledge-base filtering.
+- Temporary chat attachments and conversation history.
+- Knowledge Wiki, entity relationships, feedback and configurable Knowledge Profiles.
+- Obsidian synchronization, task recovery and offline backup/restore.
+- Streamlit management workbench and Docker deployment.
 
-## Project Structure
+![Workbench](docs/screenshots/01-workbench.png)
 
-```text
-Universal-Knowledge-Platform/
-├── core/                       # Knowledge infrastructure
-│   ├── adaptive.py
-│   ├── auth.py
-│   ├── backup.py
-│   ├── chat_attachments.py
-│   ├── document_loader.py
-│   ├── embeddings.py
-│   ├── feedback.py
-│   ├── keyword_index.py
-│   ├── knowledge_graph.py
-│   ├── profiles.py
-│   ├── rag.py
-│   ├── retriever.py
-│   ├── rerank.py
-│   ├── task_center.py
-│   ├── vector_store.py
-│   ├── wiki_engine.py
-│   ├── wiki_governance.py
-│   ├── wiki_sync.py
-│   └── wiki_version.py
-├── profiles/
-│   └── blank.json
-├── tests/
-├── docs/
-│   └── screenshots/
-├── api.py
-├── auth_api.py
-├── dashboard.py
-├── knowledge_api.py
-├── knowledge_ui.py
-├── platform_api.py
-├── platform_ui.py
-├── conversation_api.py
-├── evaluation_api.py
-├── workbench_ui.py
-├── wiki_routes.py
-├── mcp_server.py
-├── ui_glass.py
-├── docker_entrypoint.py
-├── Dockerfile
-├── compose.yaml
-├── requirements.txt
-├── requirements.docker.txt
-├── acceptance_v1_final.py
-├── start.ps1
-├── status.ps1
-├── stop.ps1
-├── DEPLOYMENT.md
-└── README.md
-```
+</details>
 
-## Security Boundaries
+## Roadmap
 
-- Authentication is required for protected application endpoints.
-- Knowledge base access is scoped by user permissions.
-- MCP credentials are intended for restricted read-only access.
-- Credentials and runtime databases are excluded from the
-  public repository.
-- Temporary chat attachments are not automatically indexed
-  into shared knowledge bases.
-- External model providers may receive retrieved evidence
-  and attachment text during generation.
-- The default deployment is intended for local, single-instance
-  operation rather than unrestricted public internet exposure.
-
-A production deployment requires additional security review,
-network protection, monitoring and operational controls.
-
-## Future Directions
-
-- Larger and more diverse retrieval evaluation datasets
-- More comprehensive integration and security tests
-- Improved multilingual retrieval and reranking
-- Additional external knowledge connectors
-- Distributed background processing
-- Production deployment hardening
+V1.1: reproducible evaluation, engineering CI, privacy and access-control hardening. V1.2: retrieval experiments and claim-level citation verification. V2.0: incremental index consistency and invalidation propagation. No additional feature areas are in scope for V1.1.
 
 ## 中文介绍
 
-Universal Knowledge Platform（UKP）是一个独立开发的
-通用智能知识基础设施平台。
-
-项目以 RAG 知识检索与生成能力为基础，进一步实现知识编译、
-知识图谱、知识审核、知识版本管理、依赖影响分析、自适应检索、
-算法评估、后台任务管理、权限控制及 MCP 外部 Agent 接入。
-
-系统支持通过知识库与 Knowledge Profile 配置适配不同业务场景，
-而不是针对某个固定行业进行硬编码。
-
-目前已完成 Windows 本地运行、Docker 镜像构建与健康检查、
-核心回归测试、演示知识检索评估及实际问答验证。
-
-## Author
-
-Eamon Lu
-
-Independent AI application and knowledge infrastructure project.
-
-Version: V1.0.0
+UKP 是支持知识生命周期治理与 MCP 工具接入的自托管 RAG 工作台。核心能力是基于查询特征的混合检索与规则路由、人工审核的知识版本与依赖管理、来源编号校验问答。当前为单实例工程原型，引用检查只验证编号，不代表事实已经得到语义验证。

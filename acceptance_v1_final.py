@@ -65,7 +65,7 @@ with tempfile.TemporaryDirectory(
             "-s",
             "tests",
             "-p",
-            "test_*core.py",
+            "test_*.py",
             "-v",
         ],
         cwd=target,
