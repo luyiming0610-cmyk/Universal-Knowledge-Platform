@@ -13,8 +13,10 @@ jobs:
       HF_HUB_OFFLINE: '1'
       TRANSFORMERS_OFFLINE: '1'
       UKP_REGISTRATION_MODE: admin-only
-      UKP_DATA_DIR: ${{ runner.temp }}/ukp-ci-runtime
     steps:
+      - name: Configure isolated runtime directory
+        shell: bash
+        run: echo "UKP_DATA_DIR=$RUNNER_TEMP/ukp-ci-runtime" >> "$GITHUB_ENV"
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
