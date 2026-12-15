@@ -32,6 +32,10 @@ jobs:
         run: python -m compileall -q core tests api.py
       - name: Isolated regression tests
         run: python -m pytest -q tests --cov=core --cov-report=term-missing --cov-report=xml
+      - name: Frozen dataset and deterministic retrieval smoke
+        run: |
+          python scripts/reproduce_eval.py --validate-only
+          python scripts/reproduce_eval.py --suite smoke
       - uses: actions/upload-artifact@v4
         if: always()
         with:

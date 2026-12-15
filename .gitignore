@@ -68,3 +68,6 @@ htmlcov/
 
 # Per-installation temporary chat attachments
 chat_tmp/
+
+# Local benchmark artifacts (review before publishing)
+benchmarks/runs/

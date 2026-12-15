@@ -37,7 +37,17 @@ flowchart TD
 
 The original V1 evaluation used four documents and five questions. The original corpus was not published with that release, all reported retrieval modes tied on the quality metrics, and the latency measurements were from a local demonstration. See the [original release](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/releases/tag/v1.0.0) for the historical results, not a comparative benchmark.
 
-The V1.1 benchmark will publish a fixed corpus, 80 internally constructed questions with a held-out split, per-case outputs and a machine-readable manifest. No new metric is asserted until a real-model run has completed. CI smoke checks and model benchmarks are distinct.
+The V1.1 benchmark includes a new synthetic 20-document corpus and 80 questions (40 development, 12 validation, 28 holdout), with 13 unanswerable cases. These are internally constructed, same-distribution data without independent blinded review, not an external generalization test. The original V1 source documents remain unavailable in the release repository.
+
+```powershell
+python scripts/reproduce_eval.py --validate-only
+python scripts/reproduce_eval.py --suite smoke
+python scripts/reproduce_eval.py --suite all
+```
+
+See [benchmark protocol and metrics](benchmarks/README.md). Real model results will be published after a completed run; no new quality or latency figure is asserted yet. CI smoke uses deterministic test doubles; full evaluation uses actual CPU embedding and Cross-Encoder models. Optional `--qa` runs actual application refusal/citation-ID checks on the holdout; claim-level verification remains planned for V1.2.
+
+The V1/P0-B Wiki comparison on a fixed mocked collection fixture preserved output (10 Wiki records, 6 mapped chunks) and reduced collection reads from 24 to 2 (91.7% fewer). Fixture timings were 5.239 ms vs 5.373 ms: this demonstrates fewer calls, **not** measured real ChromaDB latency improvement.
 
 ## Current limitations
 

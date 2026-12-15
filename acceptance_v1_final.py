@@ -26,7 +26,7 @@ with tempfile.TemporaryDirectory(
 
         shutil.copy2(path, target / path.name)
 
-    for folder in ("core", "tests", "profiles"):
+    for folder in ("core", "tests", "profiles", "scripts", "benchmarks", "docs/eval_corpus"):
 
         shutil.copytree(
             ROOT / folder,
@@ -36,6 +36,7 @@ with tempfile.TemporaryDirectory(
                 "*.pyc",
                 "*.sqlite3",
                 ".env*",
+                "runs",
             ),
         )
 
