@@ -1,14 +1,16 @@
 {
   "candidate_pool_plan": {
-    "actual_pool_size": null,
+    "actual_pool_size": 55129,
     "deduplicate_key": "docid",
     "pool_definition": "all unique train+dev qrels docids union deterministic corpus random sample",
-    "pool_docids_sha256": null,
+    "pool_docids_sha256": "d8b78745f4030dcea0a7f4eb4e81801b3af54f83cdbec554ef2622a91d166a3e",
     "random_sample_algorithm": "stream gzip JSONL shards; SHA256(docid + NUL + seed); retain smallest N hashes with fixed-size heap",
+    "random_sample_docids_sha256": "c40e5025abefd87a379a28c299668ec44976e687c17f5b609ed10b4555789f73",
     "random_sample_seed": "ukp-v1.2-miracl-zh-random-pool-v1",
+    "random_sample_selected": 40000,
     "random_sample_target": 40000,
     "sort_order": "lexicographic docid before indexing",
-    "status": "planned; generated and frozen in Commit 2"
+    "status": "frozen; generated from locked MIRACL revisions"
   },
   "dataset": "MIRACL v1.0",
   "full_corpus_bm25_anchor": {

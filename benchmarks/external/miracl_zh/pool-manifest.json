@@ -1,0 +1,94 @@
+{
+  "corpus_scan": {
+    "duplicate_rows": 0,
+    "rows_scanned": 4934368,
+    "shards": [
+      {
+        "file": "docs-0.jsonl.gz",
+        "rows": 500000
+      },
+      {
+        "file": "docs-1.jsonl.gz",
+        "rows": 500000
+      },
+      {
+        "file": "docs-2.jsonl.gz",
+        "rows": 500000
+      },
+      {
+        "file": "docs-3.jsonl.gz",
+        "rows": 500000
+      },
+      {
+        "file": "docs-4.jsonl.gz",
+        "rows": 500000
+      },
+      {
+        "file": "docs-5.jsonl.gz",
+        "rows": 500000
+      },
+      {
+        "file": "docs-6.jsonl.gz",
+        "rows": 500000
+      },
+      {
+        "file": "docs-7.jsonl.gz",
+        "rows": 500000
+      },
+      {
+        "file": "docs-8.jsonl.gz",
+        "rows": 500000
+      },
+      {
+        "file": "docs-9.jsonl.gz",
+        "rows": 434368
+      }
+    ],
+    "unique_docids": 4934368
+  },
+  "dataset": "MIRACL v1.0 zh",
+  "index_profile": {
+    "backend": "ChromaDB HNSW",
+    "metadata": {
+      "hnsw:M": 32,
+      "hnsw:construction_ef": 400,
+      "hnsw:search_ef": 400,
+      "hnsw:space": "cosine"
+    },
+    "note": "These parameters are frozen for the isolated index; high ef values do not make HNSW exact."
+  },
+  "judged_passage_union": {
+    "docids_sha256": "832d222c762ff69db8e94a89ea6a2e64ba3e7dcb8f28fb8eac6637d750f0de31",
+    "qrels_rows_train_plus_dev": 17041,
+    "unique_docids_train_plus_dev": 15243
+  },
+  "passage_export": {
+    "file_name": "pool-passages.jsonl",
+    "local_only": true,
+    "redistribution": "not committed; Wikipedia-derived text remains in the local cache",
+    "rows": 55129,
+    "sha256": "d1f7cda39901287905defc9726898ee69d43b38ae985c637a873f4218ac6e902",
+    "sort_order": "lexicographic docid",
+    "stored_outside_repository": true
+  },
+  "pool": {
+    "count": 55129,
+    "definition": "all unique train+dev qrels docids union deterministic 40,000-docid corpus sample",
+    "docids_file": "pool-docids.txt",
+    "docids_sha256": "d8b78745f4030dcea0a7f4eb4e81801b3af54f83cdbec554ef2622a91d166a3e",
+    "sort_order": "lexicographic docid"
+  },
+  "sampling": {
+    "algorithm": "stream gzip JSONL; SHA256(docid + NUL + seed); fixed-size min-hash sample via bounded max-heap",
+    "sample_docids_sha256": "c40e5025abefd87a379a28c299668ec44976e687c17f5b609ed10b4555789f73",
+    "seed": "ukp-v1.2-miracl-zh-random-pool-v1",
+    "selected": 40000,
+    "target": 40000
+  },
+  "schema_version": 1,
+  "scope": "closed-pool subset; not an official MIRACL leaderboard result",
+  "source_revisions": {
+    "miracl/miracl": "5be20db9509754dadad47689368639fcec739c00",
+    "miracl/miracl-corpus": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d"
+  }
+}
