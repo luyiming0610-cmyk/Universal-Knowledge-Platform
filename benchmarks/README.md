@@ -20,3 +20,7 @@ python scripts/reproduce_eval.py --suite all --model-lock benchmarks/runs/RUN_ID
 Smoke runs real UKP indexing/retrieval code with deterministic embedding/reranking doubles, not a model benchmark. Full runs require actual CPU embedding and Cross-Encoder snapshots; download/inference failure fails the run. The local runtime is isolated in a temporary directory, independent of user knowledge bases. The cache may be reused (`--cache-dir`); on Windows temporary synthetic Chroma files may remain locked until process exit. `benchmarks/runs/` is ignored; copy only reviewed completed run artifacts to a tracked results location for release. Manifests record actual Git SHA, dirty state, model snapshot revisions, parameters, dataset hashes, hardware, dependency versions, run order and warm-cache conditions. Exact latencies are not guaranteed on other machines. Do not publish smoke numbers or incomplete runs as real model results.
 
 The fixture-only V1/P0-B Wiki regression observed 24 vs 2 mocked collection calls (91.7% fewer) with identical output. This is a call-count result, not a real ChromaDB latency measurement.
+
+## Published local baseline
+
+See [P0-C local results](results/p0-c-local/report.md). Reproduce retrieval with the frozen model revisions after installing the locked environment: `uv run --no-sync python scripts/reproduce_eval.py --suite all --model-lock benchmarks/model-lock.json`. The archived P0-C manifest identifies the pre-lock dependency environment. Raw generated QA answer text is not published; QA statuses are preserved.

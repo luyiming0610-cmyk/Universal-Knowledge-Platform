@@ -15,12 +15,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-COPY requirements.docker.txt /app/
+COPY pyproject.toml uv.lock /app/
 
-RUN python -m pip install --upgrade pip && \
-    python -m pip install "torch==2.15.0" \
-    --index-url https://download.pytorch.org/whl/cpu && \
-    python -m pip install -r requirements.docker.txt
+RUN python -m pip install "uv==0.10.0" && \
+    uv sync --locked --no-dev --no-install-project --python /usr/local/bin/python --no-python-downloads --no-cache
+
+ENV PATH="/app/.venv/bin:$PATH"
 
 COPY core/ /app/core/
 COPY profiles/ /app/profiles/

@@ -28,7 +28,7 @@ import uvicorn
 app = FastAPI(
     title="Universal RAG Knowledge Platform",
     description="通用知识检索与智能问答服务",
-    version="1.0.0",
+    version="1.1.0",
     dependencies=[Depends(require_declared_route)],
 )
 
@@ -110,7 +110,7 @@ def health():
     return {
         "status": "running",
         "service": "RAG Knowledge Platform",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "embedding_model": settings.embedding_model,
         "llm_model": settings.llm_model,
         "llm_key_configured": bool(

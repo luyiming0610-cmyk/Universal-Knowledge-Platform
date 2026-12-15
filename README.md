@@ -5,7 +5,7 @@ Self-hosted RAG workbench with knowledge lifecycle governance and MCP tool acces
 [![Engineering CI](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/ci.yml)
 [![Container CI](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/container.yml/badge.svg)](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/container.yml)
 
-**Development status:** V1.1 hardening in progress. The last published release is V1.0.0. Workflow badges report GitHub's actual status; they are not a release assertion.
+**Development status:** V1.1 codebase. Published versions are identified by release tags; workflow badges report actual GitHub status.
 
 ## Problem
 
@@ -35,19 +35,35 @@ flowchart TD
 
 ## Reproducible evaluation
 
-The original V1 evaluation used four documents and five questions. The original corpus was not published with that release, all reported retrieval modes tied on the quality metrics, and the latency measurements were from a local demonstration. See the [original release](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/releases/tag/v1.0.0) for the historical results, not a comparative benchmark.
+The original V1 five-question demonstration cannot be reproduced from its release because its source corpus was not published. The new benchmark is a separate baseline.
 
-The V1.1 benchmark includes a new synthetic 20-document corpus and 80 questions (40 development, 12 validation, 28 holdout), with 13 unanswerable cases. These are internally constructed, same-distribution data without independent blinded review, not an external generalization test. The original V1 source documents remain unavailable in the release repository.
+The new internal baseline uses 20 synthetic documents and 80 questions (40 development, 12 validation, 28 holdout). All modes search the same corpus. The corpus and labels were created together; no independent blinded review or external generalization claim is made.
 
-```powershell
-python scripts/reproduce_eval.py --validate-only
-python scripts/reproduce_eval.py --suite smoke
-python scripts/reproduce_eval.py --suite all
-```
+Measured at commit `654533bdd264` with real CPU embedding and cross-encoder models. This historical local run predates the final dependency lock; latency is machine-specific. Retrieval quality below excludes the 13 unanswerable cases (67 answerable).
 
-See [benchmark protocol and metrics](benchmarks/README.md). Real model results will be published after a completed run; no new quality or latency figure is asserted yet. CI smoke uses deterministic test doubles; full evaluation uses actual CPU embedding and Cross-Encoder models. Optional `--qa` runs actual application refusal/citation-ID checks on the holdout; claim-level verification remains planned for V1.2.
+| Mode | Recall@5 | Full evidence@5 | MRR@5 | nDCG@5 | P95 ms |
+|---|---:|---:|---:|---:|---:|
+| vector | 0.9627 | 0.9104 | 0.8368 | 0.8616 | 26.88 |
+| bm25 | 0.9925 | 0.9851 | 0.9627 | 0.9652 | 22.24 |
+| hybrid | 0.9925 | 0.9851 | 0.9403 | 0.9487 | 48.08 |
+| hybrid_rerank | 1.0000 | 1.0000 | 0.9701 | 0.9736 | 1341.18 |
+| query_aware | 0.9925 | 0.9851 | 0.9179 | 0.9326 | 69.35 |
 
-The V1/P0-B Wiki comparison on a fixed mocked collection fixture preserved output (10 Wiki records, 6 mapped chunks) and reduced collection reads from 24 to 2 (91.7% fewer). Fixture timings were 5.239 ms vs 5.373 ms: this demonstrates fewer calls, **not** measured real ChromaDB latency improvement.
+BM25 is a strong baseline here. Rule routing did not improve Recall@5 over BM25 or hybrid RRF and was slower. Reranking improved full-corpus coverage at a substantial CPU latency cost; on holdout it did not improve MRR over BM25 or hybrid. No blanket algorithm superiority claim is supported.
+
+| Holdout mode | Recall@5 | Full evidence@5 | MRR@5 | Correct refusal |
+|---|---:|---:|---:|---:|
+| vector | 1.0000 | 0.9167 | 0.7792 | 25.00% |
+| bm25 | 1.0000 | 1.0000 | 0.9375 | 25.00% |
+| hybrid | 1.0000 | 1.0000 | 0.9375 | 25.00% |
+| hybrid_rerank | 1.0000 | 1.0000 | 0.9375 | 50.00% |
+| query_aware | 1.0000 | 1.0000 | 0.9167 | 0.00% |
+
+Holdout contains 24 answerable and 4 unanswerable questions. All modes had zero measured false refusals and zero citation-ID blocks; a valid citation number does not establish factual support. Rule routing refused none of the unanswerable holdout questions. Semantic answer accuracy and unsupported-answer rates were not measured.
+
+[Run report](benchmarks/results/p0-c-local/report.md) · [Manifest](benchmarks/results/p0-c-local/manifest.json) · [Metrics and confidence intervals](benchmarks/results/p0-c-local/metrics.json) · [Model revisions](benchmarks/model-lock.json) · [Reproduction instructions](benchmarks/README.md). Published per-case outputs omit generated free-text answers. CI smoke uses test doubles, not these real-model metrics.
+
+The V1/P0-B comparison on a fixed mocked collection fixture preserved 10 Wiki records and 6 mapped chunks, reducing collection reads from 24 to 2 (91.7% fewer). Fixture timings were 5.239 ms vs 5.373 ms; this is not evidence of real ChromaDB latency improvement.
 
 ## Current limitations
 
@@ -64,9 +80,9 @@ Python 3.12 is required. Initial embedding model use requires a download or a co
 ```powershell
 git clone https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform.git
 cd Universal-Knowledge-Platform
-python -m venv .venv
+python -m pip install uv==0.10.0
+uv sync --locked
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
 python -m core.auth init-admin --username admin
 powershell -ExecutionPolicy Bypass -File .\start.ps1
 ```
@@ -115,3 +131,7 @@ V1.1: reproducible evaluation, engineering CI, privacy and access-control harden
 ## 中文介绍
 
 UKP 是支持知识生命周期治理与 MCP 工具接入的自托管 RAG 工作台。核心能力是基于查询特征的混合检索与规则路由、人工审核的知识版本与依赖管理、来源编号校验问答。当前为单实例工程原型，引用检查只验证编号，不代表事实已经得到语义验证。
+
+## License
+
+UKP source code is provided under [Apache-2.0](LICENSE). External models and third-party packages retain their own licenses. See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).

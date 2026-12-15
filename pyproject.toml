@@ -1,0 +1,75 @@
+[project]
+name = "universal-knowledge-platform"
+version = "1.1.0"
+description = "Self-hosted RAG workbench with knowledge lifecycle governance and MCP tool access"
+requires-python = ">=3.12,<3.13"
+license = "Apache-2.0"
+dependencies = [
+    "beautifulsoup4==4.15.0",
+    "chromadb==1.5.9",
+    "fastapi==0.166.0",
+    "httpx==0.29.0",
+    "huggingface-hub==2.6.0",
+    "jieba==0.42.1",
+    "langchain-chroma==1.2.0",
+    "langchain-classic==1.1.0",
+    "langchain-community==0.4.2",
+    "langchain-core==1.9.3",
+    "langchain-deepseek==1.2.1",
+    "langchain-huggingface==1.3.0",
+    "langchain-openai==1.8.8",
+    "langchain-text-splitters==1.2.0",
+    "langchain==1.5.3",
+    "lxml==6.2.1",
+    "mcp==2.3.0",
+    "numpy==2.5.5",
+    "openpyxl==3.1.5",
+    "pandas==3.1.2",
+    "pydantic-settings==2.16.4",
+    "pydantic==2.14.4",
+    "pypdf==7.3.1",
+    "python-docx==1.2.0",
+    "python-dotenv==1.2.4",
+    "python-multipart==0.0.34",
+    "PyYAML==6.0.4",
+    "rank-bm25==0.2.2",
+    "requests==2.34.2",
+    "sentence-transformers==6.3.0",
+    "streamlit==1.68.0",
+    "torch==2.15.0",
+    "transformers==5.27.0",
+    "uvicorn==0.56.0",
+]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "pytest-cov==7.0.0", "ruff==0.14.10"]
+
+[tool.uv]
+package = false
+environments = [
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
+
+[tool.ruff]
+target-version = "py312"
+extend-exclude = ["benchmarks/runs", "models", "wiki_data", "documents", "knowledge_bases", "vector_db"]
+
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

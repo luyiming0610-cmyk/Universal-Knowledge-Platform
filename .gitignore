@@ -71,3 +71,8 @@ chat_tmp/
 
 # Local benchmark artifacts (review before publishing)
 benchmarks/runs/
+
+# Local coverage outputs
+.coverage
+.coverage.*
+coverage.xml
