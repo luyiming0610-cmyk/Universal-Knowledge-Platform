@@ -1,0 +1,298 @@
+{
+  "$id": "urn:ukp:v1.2:annotation-schema",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "adjudication": {
+      "additionalProperties": false,
+      "properties": {
+        "adjudicator_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "not_started",
+            "required",
+            "resolved"
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "adjudicator_id",
+        "rationale"
+      ],
+      "type": "object"
+    },
+    "annotation": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "annotator_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "label": {
+            "enum": [
+              "supported",
+              "refuted",
+              "insufficient",
+              "mixed"
+            ]
+          },
+          "notes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "round": {
+            "minimum": 1,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "annotator_id",
+          "round",
+          "label",
+          "confidence",
+          "notes"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "answerable_in_corpus": {
+      "type": "boolean"
+    },
+    "case_id": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "category": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "claims": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "gold_label": {
+            "enum": [
+              "supported",
+              "refuted",
+              "insufficient"
+            ]
+          },
+          "text": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "factual",
+              "numeric",
+              "temporal",
+              "conditional",
+              "comparative",
+              "scope",
+              "answerability"
+            ]
+          }
+        },
+        "required": [
+          "claim_id",
+          "text",
+          "type",
+          "gold_label"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "conflict_pair": {
+      "additionalProperties": false,
+      "properties": {
+        "claim_ids": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 2,
+          "minItems": 2,
+          "type": "array"
+        },
+        "conflict_type": {
+          "enum": [
+            "direct",
+            "temporal",
+            "scope",
+            "version",
+            "authority"
+          ]
+        },
+        "resolution_basis": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "claim_ids",
+        "conflict_type",
+        "resolution_basis"
+      ],
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "corpus_version": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "evidence": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "claim_id": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "docid": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "relation": {
+            "enum": [
+              "support",
+              "refute",
+              "insufficient"
+            ]
+          },
+          "span": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "docid",
+          "span",
+          "relation",
+          "claim_id"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "gold_answer": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "question": {
+      "minLength": 1,
+      "type": "string"
+    },
+    "split": {
+      "enum": [
+        "pilot",
+        "development",
+        "validation",
+        "holdout"
+      ]
+    },
+    "temporal_validity": {
+      "additionalProperties": false,
+      "properties": {
+        "as_of": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "source_date": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "enum": [
+            "current",
+            "historical",
+            "future",
+            "not_stated",
+            "unknown"
+          ]
+        },
+        "timezone": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "valid_from": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "valid_to": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "valid_from",
+        "valid_to",
+        "as_of",
+        "source_date",
+        "timezone",
+        "status"
+      ],
+      "type": "object"
+    }
+  },
+  "required": [
+    "case_id",
+    "split",
+    "category",
+    "question",
+    "corpus_version",
+    "answerable_in_corpus",
+    "gold_answer",
+    "claims",
+    "evidence",
+    "conflict_pair",
+    "temporal_validity",
+    "annotation",
+    "adjudication"
+  ],
+  "title": "UKP Evidence Reliability Annotation",
+  "type": "object"
+}
