@@ -2,10 +2,17 @@
 
 Self-hosted RAG workbench with knowledge lifecycle governance and MCP tool access.
 
-[![Engineering CI](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/ci.yml/badge.svg)](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/ci.yml)
-[![Container CI](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/container.yml/badge.svg)](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/container.yml)
+[![Release](https://img.shields.io/github/v/release/luyiming0610-cmyk/Universal-Knowledge-Platform)](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/releases/tag/v1.1.0)
+[![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
+[![Engineering CI](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/ci.yml)
+[![Container CI](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/container.yml/badge.svg?branch=main)](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/container.yml)
+[![Model Benchmark](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/benchmark.yml/badge.svg?branch=main)](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/workflows/benchmark.yml)
 
-**Development status:** V1.1 codebase. Published versions are identified by release tags; workflow badges report actual GitHub status.
+**Stable release:** [V1.1.0](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/releases/tag/v1.1.0) (15 December 2026). The release commit is [`7d1dbcb`](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/commit/7d1dbcb967a4ea584b3059e3ad6e15a347a2c2f9). Documentation on `main` may be newer than the release tag.
+
+![V1.1.0 workbench with the public synthetic corpus](docs/screenshots/01-workbench.png)
+
+*Actual V1.1.0 workbench, isolated demo knowledge base: 20 synthetic documents and 26 indexed chunks. No live customer data or LLM credentials are required.*
 
 ## Problem
 
@@ -24,6 +31,10 @@ flowchart TD
     V --> F[RRF and optional cross-encoder]
     B --> F
     F --> Q[Citation-checked Q&A]
+    G --> W[Approved Wiki evidence]
+    W --> F
+    AUTH --> P[Scoped audit and privacy controls]
+    P --> S
     V --> C[(ChromaDB)]
     AUTH --> G[Human-reviewed knowledge records]
     G --> S[(SQLite: revisions and dependencies)]
@@ -35,35 +46,63 @@ flowchart TD
 
 ## Reproducible evaluation
 
-The original V1 five-question demonstration cannot be reproduced from its release because its source corpus was not published. The new benchmark is a separate baseline.
+The V1 five-question demo was not reproducible from its release because its corpus was not published. V1.1.0 establishes a separate, frozen internal baseline: 20 synthetic documents, 26 chunks, 80 questions (40 development / 12 validation / 28 holdout), including 13 unanswerable cases. Retrieval quality excludes those 13 cases; latency includes all 80. The corpus and labels were constructed together, with no independent blind review. All modes search the same corpus.
 
-The new internal baseline uses 20 synthetic documents and 80 questions (40 development, 12 validation, 28 holdout). All modes search the same corpus. The corpus and labels were created together; no independent blinded review or external generalization claim is made.
-
-Measured at commit `654533bdd264` with real CPU embedding and cross-encoder models. This historical local run predates the final dependency lock; latency is machine-specific. Retrieval quality below excludes the 13 unanswerable cases (67 answerable).
+**Final release benchmark:** [`7d1dbcb`](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/commit/7d1dbcb967a4ea584b3059e3ad6e15a347a2c2f9), [Linux CPU Model Benchmark #3](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/runs/49509613575), locked Python dependencies and model revisions. The earlier Windows run is retained separately. No generated QA was run in this CI experiment.
 
 | Mode | Recall@5 | Full evidence@5 | MRR@5 | nDCG@5 | P95 ms |
 |---|---:|---:|---:|---:|---:|
-| vector | 0.9627 | 0.9104 | 0.8368 | 0.8616 | 26.88 |
-| bm25 | 0.9925 | 0.9851 | 0.9627 | 0.9652 | 22.24 |
-| hybrid | 0.9925 | 0.9851 | 0.9403 | 0.9487 | 48.08 |
-| hybrid_rerank | 1.0000 | 1.0000 | 0.9701 | 0.9736 | 1341.18 |
-| query_aware | 0.9925 | 0.9851 | 0.9179 | 0.9326 | 69.35 |
+| Vector | 0.9627 | 0.9104 | 0.8368 | 0.8616 | 14.05 |
+| BM25 | 0.9925 | 0.9851 | 0.9627 | 0.9652 | 10.76 |
+| Hybrid RRF | 0.9925 | 0.9851 | 0.9403 | 0.9487 | 26.28 |
+| Hybrid + Rerank | 1.0000 | 1.0000 | 0.9701 | 0.9736 | 1262.21 |
+| Query-Aware | 0.9925 | 0.9851 | 0.9179 | 0.9326 | 33.49 |
 
-BM25 is a strong baseline here. Rule routing did not improve Recall@5 over BM25 or hybrid RRF and was slower. Reranking improved full-corpus coverage at a substantial CPU latency cost; on holdout it did not improve MRR over BM25 or hybrid. No blanket algorithm superiority claim is supported.
+![Retrieval quality at K=5](docs/screenshots/14-retrieval-quality.png)
 
-| Holdout mode | Recall@5 | Full evidence@5 | MRR@5 | Correct refusal |
-|---|---:|---:|---:|---:|
-| vector | 1.0000 | 0.9167 | 0.7792 | 25.00% |
-| bm25 | 1.0000 | 1.0000 | 0.9375 | 25.00% |
-| hybrid | 1.0000 | 1.0000 | 0.9375 | 25.00% |
-| hybrid_rerank | 1.0000 | 1.0000 | 0.9375 | 50.00% |
-| query_aware | 1.0000 | 1.0000 | 0.9167 | 0.00% |
+![Retrieval P95 latency on a logarithmic scale](docs/screenshots/15-retrieval-latency.png)
 
-Holdout contains 24 answerable and 4 unanswerable questions. All modes had zero measured false refusals and zero citation-ID blocks; a valid citation number does not establish factual support. Rule routing refused none of the unanswerable holdout questions. Semantic answer accuracy and unsupported-answer rates were not measured.
+### Engineering trade-offs and failure analysis
 
-[Run report](benchmarks/results/p0-c-local/report.md) · [Manifest](benchmarks/results/p0-c-local/manifest.json) · [Metrics and confidence intervals](benchmarks/results/p0-c-local/metrics.json) · [Model revisions](benchmarks/model-lock.json) · [Reproduction instructions](benchmarks/README.md). Published per-case outputs omit generated free-text answers. CI smoke uses test doubles, not these real-model metrics.
+- **Sparse retrieval is a strong baseline.** BM25 MRR@5 (0.9627) exceeds Hybrid RRF (0.9403) and Query-Aware (0.9179). Hit@1 is 92.54%, 88.06%, and 83.58%, respectively. The synthetic corpus contains identifier-heavy product specifications and exact policy terms. A plausible explanation is that equal-weight RRF (k=60) introduces dense candidates that sometimes displace lexical first hits. This is a hypothesis, not a causal finding: P1-02 will test RRF k, channel weights and candidate counts using development/validation splits, preserving holdout.
+- **Quality versus latency.** Cross-encoder reranking achieved 100.00% Recall@5 and 100.00% full evidence, with MRR@5 0.9701. Its P95 was 1262.21 ms versus BM25 10.76 ms and Hybrid RRF 26.28 ms (about 117x and 48x). On holdout it did not improve MRR over BM25 or hybrid. Keep the cross-encoder opt-in for queries/workloads that need its coverage rather than enabling it universally.
 
-The V1/P0-B comparison on a fixed mocked collection fixture preserved 10 Wiki records and 6 mapped chunks, reducing collection reads from 24 to 2 (91.7% fewer). Fixture timings were 5.239 ms vs 5.373 ms; this is not evidence of real ChromaDB latency improvement.
+The locked Linux and historical Windows experiments reproduced the reported retrieval quality values; latency is machine-specific and excludes indexing/generation. No blanket superiority or real-world production performance claim is supported.
+
+### Refusal and citation limitations
+
+The historical Windows QA run (`654533b`) used the same frozen dataset and an external LLM. Holdout contains 24 answerable and only 4 unanswerable questions. These are application refusal statuses, not semantic answer accuracy.
+
+| Mode | Correct refusals (of 4) | False refusal (of 24) | Citation-ID gate pass |
+|---|---:|---:|---:|
+| Vector | 1/4 (25%) | 0% | 100% |
+| BM25 | 1/4 (25%) | 0% | 100% |
+| Hybrid RRF | 1/4 (25%) | 0% | 100% |
+| Hybrid + Rerank | 2/4 (50%) | 0% | 100% |
+| Query-Aware | 0/4 (0%) | 0% | 100% |
+
+![Correct refusal counts from historical local QA](docs/screenshots/16-refusal-evaluation.png)
+
+Valid citation IDs do not establish factual support. Query-Aware refused none of the four unanswerable holdout questions; no semantic answer accuracy or unsupported-answer rate was measured. P1 will investigate evidence sufficiency, claim-level checking and calibration on more varied data.
+
+**Evidence and reproduction:** [final CI report](benchmarks/results/v1.1.0-linux-ci/report.md) · [manifest](benchmarks/results/v1.1.0-linux-ci/manifest.json) · [metrics and confidence intervals](benchmarks/results/v1.1.0-linux-ci/metrics.json) · [failed cases](benchmarks/results/v1.1.0-linux-ci/failed_cases.json) · [per-case results](benchmarks/results/v1.1.0-linux-ci/per_case_results.jsonl) · [model lock](benchmarks/model-lock.json) · [historical local QA](benchmarks/results/p0-c-local/report.md) · [reproduction guide](benchmarks/README.md).
+
+```powershell
+uv run --no-sync python scripts/reproduce_eval.py --suite all --model-lock benchmarks/model-lock.json
+python scripts/plot_benchmark.py
+```
+
+The figure script reads the two archived `metrics.json` files and does not rerun inference. The retrieval reproduction command uses real models and does not enable paid generative QA.
+
+## Engineering validation
+
+- 40 automated regression tests passed on the release candidate and final engineering CI.
+- Default-deny route policies, cross-knowledge-base and read-only MCP restrictions, request-body limits, cycle detection and deterministic ranking were tested.
+- Docker image build, health checks and administrator account persistence across container recreation passed; this is not a comprehensive disaster-recovery test.
+- On the fixed mocked Wiki fixture, batched evidence lookup preserved 10 records and 6 mapped chunks while reducing collection reads from 24 to 2 (91.7%). The fixture timings were 5.239 ms vs 5.373 ms; this is not a measured real ChromaDB speedup.
+- Privacy inventory, retention and explicit offline purge are documented in [PRIVACY.md](docs/PRIVACY.md). No automatic deletion of legacy user content occurs.
+
+[Engineering CI](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/runs/49500454477) · [Container CI](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/runs/49500454442) · [Model Benchmark](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/actions/runs/49509613575) — all passed on the final release commit.
 
 ## Current limitations
 
@@ -78,7 +117,7 @@ The V1/P0-B comparison on a fixed mocked collection fixture preserved 10 Wiki re
 Python 3.12 is required. Initial embedding model use requires a download or a compatible local cache.
 
 ```powershell
-git clone https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform.git
+git clone --branch v1.1.0 https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform.git
 cd Universal-Knowledge-Platform
 python -m pip install uv==0.10.0
 uv sync --locked
@@ -111,22 +150,22 @@ Run CI tests in an isolated `UKP_DATA_DIR`, not in a personal knowledge director
 
 ## Other built-in features
 
+Multi-format document ingestion, temporary chat attachments, conversations, human-reviewed Wiki, entity relationships, version history, Knowledge Profiles, feedback, Obsidian synchronization, background tasks, and offline backup/restore remain available.
+
 <details>
-<summary>Document management, conversations, profiles, background tasks and backups</summary>
+<summary>Historical V1.0 interface examples (not V1.1 benchmark evidence)</summary>
 
-- Multi-format document ingestion, metadata and knowledge-base filtering.
-- Temporary chat attachments and conversation history.
-- Knowledge Wiki, entity relationships, feedback and configurable Knowledge Profiles.
-- Obsidian synchronization, task recovery and offline backup/restore.
-- Streamlit management workbench and Docker deployment.
+[Chat and source citations](docs/screenshots/04-intelligent-chat.png) · [Knowledge graph](docs/screenshots/06-knowledge-graph.png) · [Knowledge governance](docs/screenshots/07-knowledge-governance.png).
 
-![Workbench](docs/screenshots/01-workbench.png)
+The complete original screenshot collection, including the old evaluation and Docker screenshots, remains available under the versioned [V1.0.0 tag](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/tree/v1.0.0/docs/screenshots). These historical screenshots are not current performance or security evidence.
 
 </details>
 
 ## Roadmap
 
-V1.1: reproducible evaluation, engineering CI, privacy and access-control hardening. V1.2: retrieval experiments and claim-level citation verification. V2.0: incremental index consistency and invalidation propagation. No additional feature areas are in scope for V1.1.
+- **V1.1.0 — released:** reproducible evaluation, locked dependencies, CI, privacy and access-control hardening.
+- **V1.2 — planned:** broader held-out corpus, retrieval ablations, evidence sufficiency and claim-level citation verification.
+- **V2.0 — planned:** incremental index consistency, invalidation propagation and failure recovery.
 
 ## 中文介绍
 
