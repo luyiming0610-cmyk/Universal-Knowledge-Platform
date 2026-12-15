@@ -11,6 +11,7 @@ import zipfile
 from pathlib import Path
 
 from core.document_loader import load_documents
+from core.privacy import attachment_root
 
 
 EXTENSIONS = {
@@ -38,7 +39,7 @@ def parse_attachments(items, knowledge_base):
     filenames = set()
 
     with tempfile.TemporaryDirectory(
-        prefix="ukp-chat-"
+        prefix="ukp-chat-", dir=attachment_root()
     ) as folder:
 
         root = Path(folder)

@@ -11,6 +11,28 @@ BASE_FILTERS = {"source", "filename", "file_type", "document_id", "page", "categ
 def tokens(text):
     return [x.lower() for x in jieba.lcut(text) if re.search(r"[\w\u4e00-\u9fff]", x)]
 
+def fuse_ranked_lists(lists, weights, k=60):
+    """Weighted RRF; one contribution per chunk per channel, stable ties."""
+    fused = {}
+    for ranked, weight in zip(lists, weights, strict=True):
+        seen = set()
+        rank = 0
+        for item in ranked:
+            key = item["metadata"]["chunk_id"]
+            if key in seen:
+                continue
+            seen.add(key)
+            rank += 1
+            if key not in fused:
+                fused[key] = item.copy()
+                fused[key]["rrf_score"] = 0.0
+            fused[key]["rrf_score"] += weight / (k + rank)
+            for metric in ("distance", "bm25_score"):
+                if item.get(metric) is not None:
+                    fused[key][metric] = item[metric]
+    return sorted(fused.values(), key=lambda item: (-item["rrf_score"], item["metadata"]["chunk_id"]))
+
+
 def retrieve(question, knowledge_base=settings.knowledge_base, top_k=settings.top_k,
              filters=None, mode=None, rerank_enabled=None, candidate_count=None,
              vector_weight=1.0, keyword_weight=1.0, rerank_model=None):
@@ -64,19 +86,7 @@ def retrieve(question, knowledge_base=settings.knowledge_base, top_k=settings.to
         keyword=keyword_search(knowledge_base,question,filters,count)
         lists.append(keyword)
     if mode == "hybrid":
-        fused = {}
-        for list_index, ranked in enumerate(lists):
-            weight = vector_weight if list_index == 0 else keyword_weight
-            for rank, item in enumerate(ranked, 1):
-                key = item["metadata"]["chunk_id"]
-                if key not in fused:
-                    fused[key] = item.copy()
-                    fused[key]["rrf_score"] = 0.0
-                fused[key]["rrf_score"] += weight / (60 + rank)
-                for metric in ("distance", "bm25_score"):
-                    if item[metric] is not None:
-                        fused[key][metric] = item[metric]
-        results = sorted(fused.values(), key=lambda x: x["rrf_score"], reverse=True)
+        results = fuse_ranked_lists(lists, [vector_weight, keyword_weight])
     else:
         results = lists[0]
     if rerank_enabled if rerank_enabled is not None else strategy["rerank_enabled"]:

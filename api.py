@@ -17,7 +17,8 @@ from core.retriever import retrieve
 from core.rag import answer_question
 from core.rules import load_rules, save_rules
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
+from core.access_policy import BoundedBodyMiddleware, enforce_access, require_declared_route
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
@@ -27,7 +28,8 @@ import uvicorn
 app = FastAPI(
     title="Universal RAG Knowledge Platform",
     description="通用知识检索与智能问答服务",
-    version="1.0.0",
+    version="1.1.0",
+    dependencies=[Depends(require_declared_route)],
 )
 
 app.include_router(knowledge_router)
@@ -37,146 +39,14 @@ app.include_router(platform_router)
 app.include_router(wiki_router)
 app.include_router(auth_router)
 
-@app.middleware('http')
-async def enforce_access(request:Request,call_next):
-    path=request.url.path
-    from core.backup import maintenance
-    if maintenance() and request.method not in {'GET','HEAD'} and path not in {'/platform/backups'}:
-        return JSONResponse({'detail':'Maintenance in progress'},status_code=503)
-    if path in {'/health','/auth/login','/auth/register','/auth/registration','/openapi.json','/docs','/docs/oauth2-redirect','/redoc'}:
-        return await call_next(request)
-    header=request.headers.get('authorization','')
-    try:
-        if not header.startswith('Bearer '): raise ValueError('Bearer token required')
-        user=auth.identity(header[7:])
-    except ValueError as exc:
-        return JSONResponse({'detail':str(exc)},status_code=401)
-    request.state.identity=user
-    parts=[part for part in path.split('/') if part]
-    kb=None
-    role='Viewer'
-    if parts and parts[0] in {'platform','wiki'} and len(parts)>1:
-        kb=parts[1]
-        if parts[1] == 'backups':
-            kb = None
-            role = 'Administrator'
-
-        elif request.method not in {'GET', 'HEAD'}:
-
-            if any(
-                action in parts
-                for action in (
-                    'review',
-                    'revalidate',
-                    'reopen',
-                    'resolve',
-                )
-            ):
-                role = 'Reviewer'
-
-            elif any(
-                action in parts
-                for action in (
-                    'profiles',
-                    'apply-strategy',
-                )
-            ):
-                role = 'Administrator'
-
-            elif 'feedback' in parts:
-                role = 'Viewer'
-
-            else:
-                role = 'Editor'
-
-        elif 'tasks' in parts:
-            role = 'Editor'
-    elif parts and parts[0]=='knowledge-bases':
-        kb=parts[1] if len(parts)>1 else None
-        if request.method not in {'GET', 'HEAD'}:
-
-            if (
-                len(parts) == 1
-                or 'rules' in parts
-                or (
-                    len(parts) == 2
-                    and request.method == 'DELETE'
-                )
-            ):
-                role = 'Administrator'
-            else:
-                role = 'Editor'
-
-        elif 'rules' in parts:
-            role = 'Editor'
-    elif parts and parts[0]=='auth':
-        role='Viewer'
-    elif parts and parts[0] in {'search','ask','evaluation','conversations'}:
-        if parts[0]=='evaluation': role='Editor'
-        query_kb = request.query_params.get(
-            'knowledge_base'
-        )
-
-        if request.method in {'GET', 'HEAD'}:
-            kb = query_kb
-
-        else:
-            try:
-                body = await request.json()
-                body_kb = (
-                    body.get('knowledge_base')
-                    if isinstance(body, dict)
-                    else None
-                )
-            except (ValueError, AttributeError):
-                body_kb = None
-
-            if (
-                query_kb is not None
-                and body_kb is not None
-                and query_kb != body_kb
-            ):
-                return JSONResponse(
-                    {'detail': 'Knowledge base mismatch'},
-                    status_code=400,
-                )
-
-            kb = body_kb or query_kb
-
-        if parts[0] == 'evaluation' and not kb:
-            return JSONResponse(
-                {'detail': 'Knowledge base required'},
-                status_code=400,
-            )
-        if parts[0] in {'search','ask'} and not kb: kb=settings.knowledge_base
-    if user['role'] == 'Service':
-
-        allowed_service_routes = {
-            ('POST', '/search'),
-            ('GET', '/knowledge-bases'),
-        }
-
-        if (
-            request.method,
-            path.rstrip('/'),
-        ) not in allowed_service_routes:
-
-            return JSONResponse(
-                {'detail': 'Service credential is read-only'},
-                status_code=403,
-            )
-    if role=='Administrator' and user['role']!='Administrator':
-        return JSONResponse({'detail':'Administrator required'},status_code=403)
-    if kb and not auth.permitted(user,kb,role):
-        return JSONResponse({'detail':'Knowledge base access denied'},status_code=403)
-    response=await call_next(request)
-    if request.method in {'POST','PUT','PATCH','DELETE'} and response.status_code<400 and parts and parts[0] in {'knowledge-bases','platform','wiki','auth'}:
-        auth.audit(user['id'],request.method+' '+path,kb)
-    return response
+app.middleware("http")(enforce_access)
+app.add_middleware(BoundedBodyMiddleware)
 
 @app.on_event("startup")
 def start_task_center():
     auth.init()
+    from core.privacy import startup_cleanup
+    startup_cleanup()
     recover_tasks()
 
 # 统一请求数据结构
@@ -240,7 +110,7 @@ def health():
     return {
         "status": "running",
         "service": "RAG Knowledge Platform",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "embedding_model": settings.embedding_model,
         "llm_model": settings.llm_model,
         "llm_key_configured": bool(
@@ -368,9 +238,11 @@ def ask(request: SearchRequest, context: Request):
             rerank_model=request.rerank_model,
             attachment_results=attachment_results,
         )
+        from core.privacy import enabled
         if (
             result.get("status") == "no_evidence"
             and not request.attachments
+            and enabled("UKP_AUTO_GAP_FEEDBACK")
         ):
             from core.feedback import submit as submit_feedback
             submit_feedback(request.knowledge_base,"gap",request.question)

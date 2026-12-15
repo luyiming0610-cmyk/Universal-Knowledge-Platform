@@ -1,0 +1,208 @@
+[
+  {
+    "case_id": "visitor_01",
+    "family": "visitor",
+    "domain": "policy",
+    "category": "exact_fact",
+    "question": "园区来访需提前多少工作日申请？",
+    "answerable": true,
+    "expected_answer": "一个工作日",
+    "expected_sources": [
+      "visitor.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "visitor.md",
+        "text": "访客申请须至少提前一个工作日提交。"
+      }
+    ]
+  },
+  {
+    "case_id": "visitor_02",
+    "family": "visitor",
+    "domain": "policy",
+    "category": "paraphrase",
+    "question": "昨天领取的访客通行证今天还能用吗？",
+    "answerable": true,
+    "expected_answer": "不能，仅当天营业时段有效",
+    "expected_sources": [
+      "visitor.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "visitor.md",
+        "text": "访客通行证有效期为当天营业时段。"
+      }
+    ]
+  },
+  {
+    "case_id": "visitor_03",
+    "family": "visitor",
+    "domain": "policy",
+    "category": "condition",
+    "question": "访客可否自行进入实验区？",
+    "answerable": true,
+    "expected_answer": "不能，须接待员工全程陪同",
+    "expected_sources": [
+      "visitor.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "visitor.md",
+        "text": "进入实验区域必须由接待员工全程陪同。"
+      }
+    ]
+  },
+  {
+    "case_id": "visitor_04",
+    "family": "visitor",
+    "domain": "policy",
+    "category": "unanswerable",
+    "question": "访客办理通行证收费多少？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "power_p330_01",
+    "family": "power_p330",
+    "domain": "product",
+    "category": "exact_identifier",
+    "question": "P-330标称电压多少伏？",
+    "answerable": true,
+    "expected_answer": "48 V",
+    "expected_sources": [
+      "power_p330.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "power_p330.md",
+        "text": "P-330标称输出电压为48 V。"
+      }
+    ]
+  },
+  {
+    "case_id": "power_p330_02",
+    "family": "power_p330",
+    "domain": "product",
+    "category": "paraphrase",
+    "question": "P-330电源额定能输出多少瓦？",
+    "answerable": true,
+    "expected_answer": "720 W",
+    "expected_sources": [
+      "power_p330.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "power_p330.md",
+        "text": "P-330额定输出功率为720 W。"
+      }
+    ]
+  },
+  {
+    "case_id": "power_p330_03",
+    "family": "power_p330",
+    "domain": "product",
+    "category": "condition",
+    "question": "P-330在50℃仍能以额定功率计算吗？",
+    "answerable": true,
+    "expected_answer": "不能，超过45℃按降额曲线",
+    "expected_sources": [
+      "power_p330.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "power_p330.md",
+        "text": "环境温度超过45℃时按降额曲线运行，不得按额定功率计算。"
+      }
+    ]
+  },
+  {
+    "case_id": "power_p330_04",
+    "family": "power_p330",
+    "domain": "product",
+    "category": "unanswerable",
+    "question": "P-330的防护等级IP是多少？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "deploy_01",
+    "family": "deploy",
+    "domain": "technical",
+    "category": "exact_fact",
+    "question": "正式发布至少要通过哪两类检查？",
+    "answerable": true,
+    "expected_answer": "构建检查和集成测试",
+    "expected_sources": [
+      "deploy.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "deploy.md",
+        "text": "正式发布必须通过构建检查和集成测试。"
+      }
+    ]
+  },
+  {
+    "case_id": "deploy_02",
+    "family": "deploy",
+    "domain": "technical",
+    "category": "paraphrase",
+    "question": "回退用的上一版本镜像需要保留多少天？",
+    "answerable": true,
+    "expected_answer": "至少七天",
+    "expected_sources": [
+      "deploy.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "deploy.md",
+        "text": "每次发布须保留上一版本镜像至少七天。"
+      }
+    ]
+  },
+  {
+    "case_id": "deploy_03",
+    "family": "deploy",
+    "domain": "technical",
+    "category": "condition",
+    "question": "健康探测连续三次失败后如何处置？",
+    "answerable": true,
+    "expected_answer": "停止继续发布并启动回滚",
+    "expected_sources": [
+      "deploy.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "deploy.md",
+        "text": "健康检查连续失败三次时停止继续发布并启动回滚。"
+      }
+    ]
+  },
+  {
+    "case_id": "deploy_04",
+    "family": "deploy",
+    "domain": "technical",
+    "category": "multi_evidence",
+    "question": "正式发布前应通过什么检查，发布失败的回滚触发条件是什么？",
+    "answerable": true,
+    "expected_answer": "构建及集成测试；健康检查连续失败三次",
+    "expected_sources": [
+      "deploy.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "deploy.md",
+        "text": "正式发布必须通过构建检查和集成测试。"
+      },
+      {
+        "source": "deploy.md",
+        "text": "健康检查连续失败三次时停止继续发布并启动回滚。"
+      }
+    ]
+  }
+]

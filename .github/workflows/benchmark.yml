@@ -1,0 +1,40 @@
+name: Model Benchmark
+on:
+  push:
+    branches:
+      - feat/v1.1-p0-hardening
+  schedule:
+    - cron: '23 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  model-benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.10.0'
+          enable-cache: true
+      - uses: actions/cache@v4
+        with:
+          path: models/benchmark-cache
+          key: ukp-models-${{ runner.os }}-${{ hashFiles('benchmarks/model-lock.json') }}
+      - name: Install locked CPU dependencies
+        run: |
+          uv sync --locked --no-dev
+          uv pip check
+          uv run --no-sync python -c 'import torch; assert torch.version.cuda is None'
+      - name: Real embedding and reranker baseline
+        run: uv run --no-sync python scripts/reproduce_eval.py --suite all --model-lock benchmarks/model-lock.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: model-benchmark-results
+          path: benchmarks/runs/
+          if-no-files-found: warn

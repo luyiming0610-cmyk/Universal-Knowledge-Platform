@@ -14,7 +14,7 @@ class PlatformCoreTests(unittest.TestCase):
             profiles.validate({'name':'general','api_key':'secret'})
         self.assertEqual(profiles.validate({'name':'general'}).retrieval.mode,'hybrid')
 
-    def test_graph_impact_cycle_guard(self):
+    def test_graph_impact_traversal_and_isolation(self):
         with tempfile.TemporaryDirectory() as directory:
             path=Path(directory)/'graph.sqlite3'
             def connect():

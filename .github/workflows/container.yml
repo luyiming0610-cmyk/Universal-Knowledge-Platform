@@ -1,0 +1,54 @@
+name: Container CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - name: Build container
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ukp-ci:local
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+      - name: Create isolated fixture and check persistence across recreation
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker volume create ukp-ci-data
+          docker run --rm -v ukp-ci-data:/data --entrypoint python ukp-ci:local -c 'from core.auth import bootstrap; bootstrap("ci-admin", "fixture-only-long-password", migrate_legacy=False)'
+          wait_healthy() {
+            for i in $(seq 1 90); do
+              status=$(docker inspect -f '{{.State.Status}} {{.State.Health.Status}}' ukp-ci)
+              if [ "$status" = 'running healthy' ]; then return 0; fi
+              if [[ "$status" == exited* || "$status" == dead* || "$status" == *unhealthy ]]; then return 1; fi
+              sleep 3
+            done
+            return 1
+          }
+          start() { docker run -d --name ukp-ci -v ukp-ci-data:/data ukp-ci:local; }
+          start
+          wait_healthy
+          docker exec ukp-ci python -c 'import urllib.request; assert urllib.request.urlopen("http://127.0.0.1:8000/health", timeout=5).status == 200'
+          docker rm -f ukp-ci
+          start
+          wait_healthy
+          docker exec ukp-ci python -c 'from core.auth import login, identity; token=login("ci-admin", "fixture-only-long-password")["access_token"]; assert identity(token)["role"]=="Administrator"'
+          docker image inspect ukp-ci:local --format '{{.Size}}'
+      - name: Container logs
+        if: always()
+        run: docker logs ukp-ci || true
+      - name: Cleanup isolated fixture
+        if: always()
+        run: |
+          docker rm -f ukp-ci || true
+          docker volume rm ukp-ci-data || true

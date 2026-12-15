@@ -1,0 +1,501 @@
+[
+  {
+    "case_id": "security_01",
+    "family": "security",
+    "domain": "policy",
+    "category": "exact_fact",
+    "question": "普通账号多久未使用会被停用？",
+    "answerable": true,
+    "expected_answer": "六十天",
+    "expected_sources": [
+      "security.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "security.md",
+        "text": "普通账号闲置六十天后应停用。"
+      }
+    ]
+  },
+  {
+    "case_id": "security_02",
+    "family": "security",
+    "domain": "policy",
+    "category": "paraphrase",
+    "question": "高权限管理账号的访问权多久重新审核一次？",
+    "answerable": true,
+    "expected_answer": "每季度",
+    "expected_sources": [
+      "security.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "security.md",
+        "text": "管理员权限每季度复核一次。"
+      }
+    ]
+  },
+  {
+    "case_id": "security_03",
+    "family": "security",
+    "domain": "policy",
+    "category": "condition",
+    "question": "合作方账号到期但还需使用，能自动续期吗？",
+    "answerable": true,
+    "expected_answer": "不能，重新审批",
+    "expected_sources": [
+      "security.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "security.md",
+        "text": "外部合作人员的账号到期后不得自动续期，须重新审批。"
+      }
+    ]
+  },
+  {
+    "case_id": "security_04",
+    "family": "security",
+    "domain": "policy",
+    "category": "unanswerable",
+    "question": "蓝栈普通账号密码最少需要几位字符？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "contract_01",
+    "family": "contract",
+    "domain": "policy",
+    "category": "exact_fact",
+    "question": "合同签署后多少个工作日内必须归档？",
+    "answerable": true,
+    "expected_answer": "三个工作日",
+    "expected_sources": [
+      "contract.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "contract.md",
+        "text": "已签署合同须在三个工作日内归档。"
+      }
+    ]
+  },
+  {
+    "case_id": "contract_02",
+    "family": "contract",
+    "domain": "policy",
+    "category": "paraphrase",
+    "question": "一般合同需要保存多少年？",
+    "answerable": true,
+    "expected_answer": "五年",
+    "expected_sources": [
+      "contract.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "contract.md",
+        "text": "普通合同归档期限为五年。"
+      }
+    ]
+  },
+  {
+    "case_id": "contract_03",
+    "family": "contract",
+    "domain": "policy",
+    "category": "condition",
+    "question": "合同已超过保留期，但争议未结，能直接删除吗？",
+    "answerable": true,
+    "expected_answer": "不能",
+    "expected_sources": [
+      "contract.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "contract.md",
+        "text": "涉及未结争议的合同即使到达保留期也不得删除。"
+      }
+    ]
+  },
+  {
+    "case_id": "contract_04",
+    "family": "contract",
+    "domain": "policy",
+    "category": "multi_evidence",
+    "question": "普通合同与安全审计事件分别保存多久？",
+    "answerable": true,
+    "expected_answer": "五年；一百八十天",
+    "expected_sources": [
+      "contract.md",
+      "logs.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "contract.md",
+        "text": "普通合同归档期限为五年。"
+      },
+      {
+        "source": "logs.md",
+        "text": "安全审计事件保留一百八十天。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_m520_01",
+    "family": "robot_m520",
+    "domain": "product",
+    "category": "exact_identifier",
+    "question": "M-520标准版的最大额定载荷？",
+    "answerable": true,
+    "expected_answer": "90 kg",
+    "expected_sources": [
+      "robot_m520.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_m520.md",
+        "text": "M-520最大额定载荷为90 kg。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_m520_02",
+    "family": "robot_m520",
+    "domain": "product",
+    "category": "paraphrase",
+    "question": "标准版M-520标称能工作多久？",
+    "answerable": true,
+    "expected_answer": "7小时",
+    "expected_sources": [
+      "robot_m520.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_m520.md",
+        "text": "M-520标准工况续航为7小时。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_m520_03",
+    "family": "robot_m520",
+    "domain": "product",
+    "category": "condition",
+    "question": "规划6度坡路供M-520行驶前应做什么？",
+    "answerable": true,
+    "expected_answer": "现场安全评估",
+    "expected_sources": [
+      "robot_m520.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_m520.md",
+        "text": "通过坡度超过5°的路线前必须完成现场安全评估。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_m520_04",
+    "family": "robot_m520",
+    "domain": "product",
+    "category": "multi_evidence",
+    "question": "标准版M-520最大额定载荷和标准设备保修期分别是什么？",
+    "answerable": true,
+    "expected_answer": "90 kg；验收日起十八个月",
+    "expected_sources": [
+      "policy_warranty.md",
+      "robot_m520.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_m520.md",
+        "text": "M-520最大额定载荷为90 kg。"
+      },
+      {
+        "source": "policy_warranty.md",
+        "text": "标准设备保修期为十八个月，自验收日计算。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_m520s_01",
+    "family": "robot_m520s",
+    "domain": "product",
+    "category": "exact_identifier",
+    "question": "M-520S窄通道版本额定载荷是多少？",
+    "answerable": true,
+    "expected_answer": "55 kg",
+    "expected_sources": [
+      "robot_m520s.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_m520s.md",
+        "text": "M-520S最大额定载荷为55 kg。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_m520s_02",
+    "family": "robot_m520s",
+    "domain": "product",
+    "category": "multi_evidence",
+    "question": "M-520S和M-520标准版续航分别多长？",
+    "answerable": true,
+    "expected_answer": "9小时；7小时",
+    "expected_sources": [
+      "robot_m520.md",
+      "robot_m520s.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_m520s.md",
+        "text": "M-520S标准工况续航为9小时。"
+      },
+      {
+        "source": "robot_m520.md",
+        "text": "M-520标准工况续航为7小时。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_m520s_03",
+    "family": "robot_m520s",
+    "domain": "product",
+    "category": "condition",
+    "question": "窄通道自动转向时M-520S速度上限？",
+    "answerable": true,
+    "expected_answer": "0.8 m/s",
+    "expected_sources": [
+      "robot_m520s.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_m520s.md",
+        "text": "窄通道自动转向模式的最高速度为0.8 m/s。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_m520s_04",
+    "family": "robot_m520s",
+    "domain": "product",
+    "category": "unanswerable",
+    "question": "M-520S充满电需要多长时间？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "policy_warranty_01",
+    "family": "policy_warranty",
+    "domain": "policy",
+    "category": "exact_fact",
+    "question": "标准设备售后保修从何时算起，总期限多长？",
+    "answerable": true,
+    "expected_answer": "验收日；十八个月",
+    "expected_sources": [
+      "policy_warranty.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "policy_warranty.md",
+        "text": "标准设备保修期为十八个月，自验收日计算。"
+      }
+    ]
+  },
+  {
+    "case_id": "policy_warranty_02",
+    "family": "policy_warranty",
+    "domain": "policy",
+    "category": "paraphrase",
+    "question": "易耗件的免费保修期限？",
+    "answerable": true,
+    "expected_answer": "三个月",
+    "expected_sources": [
+      "policy_warranty.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "policy_warranty.md",
+        "text": "易耗件保修期为三个月。"
+      }
+    ]
+  },
+  {
+    "case_id": "policy_warranty_03",
+    "family": "policy_warranty",
+    "domain": "policy",
+    "category": "condition",
+    "question": "客户自己改装造成的设备故障是否适用标准保修？",
+    "answerable": true,
+    "expected_answer": "不适用",
+    "expected_sources": [
+      "policy_warranty.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "policy_warranty.md",
+        "text": "客户自行改装造成的故障不在标准保修范围内。"
+      }
+    ]
+  },
+  {
+    "case_id": "policy_warranty_04",
+    "family": "policy_warranty",
+    "domain": "policy",
+    "category": "unanswerable",
+    "question": "蓝栈设备上门维修服务费是多少？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "logs_01",
+    "family": "logs",
+    "domain": "technical",
+    "category": "exact_fact",
+    "question": "默认运行日志保留几天？",
+    "answerable": true,
+    "expected_answer": "三十天",
+    "expected_sources": [
+      "logs.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "logs.md",
+        "text": "默认运行日志保留三十天。"
+      }
+    ]
+  },
+  {
+    "case_id": "logs_02",
+    "family": "logs",
+    "domain": "technical",
+    "category": "multi_evidence",
+    "question": "安全审计事件的留存时间比运行日志长多少天？",
+    "answerable": true,
+    "expected_answer": "一百五十天",
+    "expected_sources": [
+      "logs.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "logs.md",
+        "text": "默认运行日志保留三十天。"
+      },
+      {
+        "source": "logs.md",
+        "text": "安全审计事件保留一百八十天。"
+      }
+    ]
+  },
+  {
+    "case_id": "logs_03",
+    "family": "logs",
+    "domain": "technical",
+    "category": "condition",
+    "question": "调查尚未结束，日志达到普通期限能删除吗？",
+    "answerable": true,
+    "expected_answer": "不得自动删除关联日志",
+    "expected_sources": [
+      "logs.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "logs.md",
+        "text": "涉及正在调查的安全事件时不得按普通保留期自动删除关联日志。"
+      }
+    ]
+  },
+  {
+    "case_id": "logs_04",
+    "family": "logs",
+    "domain": "technical",
+    "category": "unanswerable",
+    "question": "安全日志每条记录允许多少字节？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "index_01",
+    "family": "index",
+    "domain": "technical",
+    "category": "exact_fact",
+    "question": "索引对账在每天什么时间进行？",
+    "answerable": true,
+    "expected_answer": "凌晨两点",
+    "expected_sources": [
+      "index.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "index.md",
+        "text": "每天凌晨两点执行索引对账。"
+      }
+    ]
+  },
+  {
+    "case_id": "index_02",
+    "family": "index",
+    "domain": "technical",
+    "category": "paraphrase",
+    "question": "一次索引重试批次的最大处理数量？",
+    "answerable": true,
+    "expected_answer": "128个",
+    "expected_sources": [
+      "index.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "index.md",
+        "text": "一次重试最多处理128个索引项。"
+      }
+    ]
+  },
+  {
+    "case_id": "index_03",
+    "family": "index",
+    "domain": "technical",
+    "category": "condition",
+    "question": "删除原文档后，应先删物理索引还是先取消旧版本可见性？",
+    "answerable": true,
+    "expected_answer": "先取消旧版本可见性",
+    "expected_sources": [
+      "index.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "index.md",
+        "text": "源文档删除后，旧版本必须先退出可见检索，再进行物理清理。"
+      }
+    ]
+  },
+  {
+    "case_id": "index_04",
+    "family": "index",
+    "domain": "technical",
+    "category": "multi_evidence",
+    "question": "索引每天几点对账，单次重试最多处理多少项？",
+    "answerable": true,
+    "expected_answer": "凌晨两点；128个",
+    "expected_sources": [
+      "index.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "index.md",
+        "text": "每天凌晨两点执行索引对账。"
+      },
+      {
+        "source": "index.md",
+        "text": "一次重试最多处理128个索引项。"
+      }
+    ]
+  }
+]

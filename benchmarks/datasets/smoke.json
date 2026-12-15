@@ -1,0 +1,31 @@
+[
+  {
+    "case_id": "smoke_1",
+    "family": "smoke",
+    "domain": "product",
+    "category": "exact_identifier",
+    "question": "SM-900的额定负载是多少？",
+    "answerable": true,
+    "expected_answer": "17 kg",
+    "expected_sources": [
+      "fixture.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "fixture.md",
+        "text": "SM-900 额定负载为17 kg。"
+      }
+    ]
+  },
+  {
+    "case_id": "smoke_2",
+    "family": "smoke",
+    "domain": "product",
+    "category": "unanswerable",
+    "question": "SM-900的上市日期？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  }
+]

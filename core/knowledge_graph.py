@@ -484,6 +484,7 @@ def add_dependency(
     with closing(connect()) as db:
 
         init(db)
+        db.execute("BEGIN IMMEDIATE")
 
         valid = db.execute("""
             SELECT c.id
@@ -509,13 +510,23 @@ def add_dependency(
                 "Only current approved claims may be linked"
             )
 
-        if str(to_claim) in impact(
-            kb,
-            "claim",
-            str(from_claim),
-            depth=20,
-        )["visited"]:
-
+        # Check complete reachability inside the same write transaction.
+        # UNION deduplicates visited nodes, including legacy cyclic data.
+        reachable = db.execute("""
+            WITH RECURSIVE downstream(id) AS (
+                SELECT ?
+                UNION
+                SELECT d.from_id
+                FROM knowledge_dependencies d
+                JOIN downstream x ON d.to_id = x.id
+                WHERE d.knowledge_base = ?
+                  AND d.from_kind = 'claim'
+                  AND d.to_kind = 'claim'
+                  AND d.status != 'superseded'
+            )
+            SELECT 1 FROM downstream WHERE id = ? LIMIT 1
+        """, (str(from_claim), kb, str(to_claim))).fetchone()
+        if reachable:
             raise ValueError("Dependency cycle")
 
         db.execute("""

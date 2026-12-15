@@ -1,0 +1,54 @@
+name: Engineering CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  engineering:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HF_HUB_OFFLINE: '1'
+      TRANSFORMERS_OFFLINE: '1'
+      UKP_REGISTRATION_MODE: admin-only
+    steps:
+      - name: Configure isolated runtime directory
+        shell: bash
+        run: echo "UKP_DATA_DIR=$RUNNER_TEMP/ukp-ci-runtime" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: '0.10.0'
+          enable-cache: true
+      - name: Verify lock and compatibility exports
+        shell: bash
+        run: |
+          uv lock --check
+          uv export --locked --no-dev --no-emit-project --no-header --no-annotate --format requirements.txt > "$RUNNER_TEMP/ukp-requirements.txt"
+          python scripts/check_dependency_exports.py "$RUNNER_TEMP/ukp-requirements.txt"
+      - name: Install locked CPU dependencies
+        run: |
+          uv sync --locked
+          uv pip check
+          uv run --no-sync python -c 'import torch; assert torch.version.cuda is None'
+      - name: Ruff correctness baseline
+        run: uv run --no-sync ruff check .
+      - name: Compile source
+        run: uv run --no-sync python -m compileall -q core tests scripts api.py
+      - name: Isolated regression tests
+        run: uv run --no-sync python -m pytest -q tests --cov=core --cov-report=term-missing --cov-report=xml
+      - name: Frozen dataset and deterministic smoke
+        run: |
+          uv run --no-sync python scripts/reproduce_eval.py --validate-only
+          uv run --no-sync python scripts/reproduce_eval.py --suite smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage
+          path: coverage.xml
+          if-no-files-found: warn

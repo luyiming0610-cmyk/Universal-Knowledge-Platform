@@ -59,3 +59,20 @@ v1_final_review.txt
 .idea/
 .DS_Store
 Thumbs.db
+
+# Local coverage outputs
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Per-installation temporary chat attachments
+chat_tmp/
+
+# Local benchmark artifacts (review before publishing)
+benchmarks/runs/
+
+# Local coverage outputs
+.coverage
+.coverage.*
+coverage.xml

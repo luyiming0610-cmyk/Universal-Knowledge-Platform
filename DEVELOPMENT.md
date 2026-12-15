@@ -1,6 +1,6 @@
 # Local development
 
-Install: `python -m pip install -r requirements.txt`.
+Install the pinned uv tool (`python -m pip install uv==0.10.0`) and run `uv sync --locked`. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Run API: `python api.py`. Run the existing UI separately: `streamlit run dashboard.py`. Local stdio MCP: `python mcp_server.py`.
 

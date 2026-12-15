@@ -1,0 +1,701 @@
+[
+  {
+    "case_id": "leave_01",
+    "family": "leave",
+    "domain": "policy",
+    "category": "condition",
+    "question": "连续请四天年假最晚应提前几个工作日申请？",
+    "answerable": true,
+    "expected_answer": "五个工作日",
+    "expected_sources": [
+      "leave.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "leave.md",
+        "text": "年假连续三天及以上须提前五个工作日申请。"
+      }
+    ]
+  },
+  {
+    "case_id": "leave_02",
+    "family": "leave",
+    "domain": "policy",
+    "category": "paraphrase",
+    "question": "突然生病当天来不及提交证明，应如何补交？",
+    "answerable": true,
+    "expected_answer": "当日通知主管，返岗后两个工作日内补交",
+    "expected_sources": [
+      "leave.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "leave.md",
+        "text": "紧急病假允许当日通知主管，返岗后两个工作日内补交证明。"
+      }
+    ]
+  },
+  {
+    "case_id": "leave_03",
+    "family": "leave",
+    "domain": "policy",
+    "category": "condition",
+    "question": "还在试用期能休年假吗？能请病假吗？",
+    "answerable": true,
+    "expected_answer": "年假须转正后申请，可以申请病假",
+    "expected_sources": [
+      "leave.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "leave.md",
+        "text": "试用期员工可以申请病假，但年假须等转正后申请。"
+      }
+    ]
+  },
+  {
+    "case_id": "leave_04",
+    "family": "leave",
+    "domain": "policy",
+    "category": "unanswerable",
+    "question": "青岚公司的婚假具体有多少天？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "travel_01",
+    "family": "travel",
+    "domain": "policy",
+    "category": "exact_fact",
+    "question": "普通城市住宿报销的每晚限额是多少？",
+    "answerable": true,
+    "expected_answer": "420元",
+    "expected_sources": [
+      "travel.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "travel.md",
+        "text": "普通城市的住宿上限为每晚420元。"
+      }
+    ]
+  },
+  {
+    "case_id": "travel_02",
+    "family": "travel",
+    "domain": "policy",
+    "category": "paraphrase",
+    "question": "去国外办事需要多早提交预算和行程？",
+    "answerable": true,
+    "expected_answer": "出发前十个工作日",
+    "expected_sources": [
+      "travel.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "travel.md",
+        "text": "境外出差须在出发前十个工作日提交行程及预算。"
+      }
+    ]
+  },
+  {
+    "case_id": "travel_03",
+    "family": "travel",
+    "domain": "policy",
+    "category": "condition",
+    "question": "高成本城市酒店每晚700元，需要怎样处理？",
+    "answerable": true,
+    "expected_answer": "超过680元，须财务负责人事前批准",
+    "expected_sources": [
+      "travel.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "travel.md",
+        "text": "高成本城市住宿上限为每晚680元，超额须由财务负责人事前批准。"
+      }
+    ]
+  },
+  {
+    "case_id": "travel_04",
+    "family": "travel",
+    "domain": "policy",
+    "category": "multi_evidence",
+    "question": "境外出差的提前申请期限与四天年假的提前申请期限各是多少？",
+    "answerable": true,
+    "expected_answer": "十个工作日；五个工作日",
+    "expected_sources": [
+      "leave.md",
+      "travel.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "travel.md",
+        "text": "境外出差须在出发前十个工作日提交行程及预算。"
+      },
+      {
+        "source": "leave.md",
+        "text": "年假连续三天及以上须提前五个工作日申请。"
+      }
+    ]
+  },
+  {
+    "case_id": "procure_01",
+    "family": "procure",
+    "domain": "policy",
+    "category": "condition",
+    "question": "采购金额正好五万元要不要财务经理复核？",
+    "answerable": true,
+    "expected_answer": "需要",
+    "expected_sources": [
+      "procure.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "procure.md",
+        "text": "单笔采购金额达到五万元时须由财务经理复核。"
+      }
+    ]
+  },
+  {
+    "case_id": "procure_02",
+    "family": "procure",
+    "domain": "policy",
+    "category": "paraphrase",
+    "question": "新供应商通过审核后资格能保持多久？",
+    "answerable": true,
+    "expected_answer": "十二个月",
+    "expected_sources": [
+      "procure.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "procure.md",
+        "text": "供应商准入有效期为十二个月。"
+      }
+    ]
+  },
+  {
+    "case_id": "procure_03",
+    "family": "procure",
+    "domain": "policy",
+    "category": "condition",
+    "question": "因生产安全紧急先采购了，何时补审批？",
+    "answerable": true,
+    "expected_answer": "一个工作日内",
+    "expected_sources": [
+      "procure.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "procure.md",
+        "text": "涉及生产安全的紧急采购允许先执行，但须在一个工作日内补录审批。"
+      }
+    ]
+  },
+  {
+    "case_id": "procure_04",
+    "family": "procure",
+    "domain": "policy",
+    "category": "unanswerable",
+    "question": "采购经理年度奖金占采购金额多少？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "robot_r410_01",
+    "family": "robot_r410",
+    "domain": "product",
+    "category": "exact_identifier",
+    "question": "R-410额定负载是多少千克？",
+    "answerable": true,
+    "expected_answer": "40 kg",
+    "expected_sources": [
+      "robot_r410.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_r410.md",
+        "text": "R-410额定负载为40 kg。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_r410_02",
+    "family": "robot_r410",
+    "domain": "product",
+    "category": "paraphrase",
+    "question": "R-410的空载标称电池工作时间？",
+    "answerable": true,
+    "expected_answer": "6小时",
+    "expected_sources": [
+      "robot_r410.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_r410.md",
+        "text": "R-410标准电池续航为6小时（空载测试）。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_r410_03",
+    "family": "robot_r410",
+    "domain": "product",
+    "category": "condition",
+    "question": "R-410在零下3摄氏度能充电吗？",
+    "answerable": true,
+    "expected_answer": "不能，低于0℃停止充电",
+    "expected_sources": [
+      "robot_r410.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_r410.md",
+        "text": "环境温度低于0℃时须停止充电。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_r410_04",
+    "family": "robot_r410",
+    "domain": "product",
+    "category": "unanswerable",
+    "question": "R-410支持哪一种无线通信协议？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "robot_r410p_01",
+    "family": "robot_r410p",
+    "domain": "product",
+    "category": "exact_identifier",
+    "question": "R-410P的额定负载是多少？",
+    "answerable": true,
+    "expected_answer": "65 kg",
+    "expected_sources": [
+      "robot_r410p.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_r410p.md",
+        "text": "R-410P额定负载为65 kg。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_r410p_02",
+    "family": "robot_r410p",
+    "domain": "product",
+    "category": "multi_evidence",
+    "question": "基础版和加强版空载续航相差多少小时？",
+    "answerable": true,
+    "expected_answer": "2小时（8减6）",
+    "expected_sources": [
+      "robot_r410.md",
+      "robot_r410p.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_r410p.md",
+        "text": "R-410P标准电池续航为8小时（空载测试）。"
+      },
+      {
+        "source": "robot_r410.md",
+        "text": "R-410标准电池续航为6小时（空载测试）。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_r410p_03",
+    "family": "robot_r410p",
+    "domain": "product",
+    "category": "condition",
+    "question": "加装防尘套件的R-410P跑多快？",
+    "answerable": true,
+    "expected_answer": "最高1.2 m/s",
+    "expected_sources": [
+      "robot_r410p.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "robot_r410p.md",
+        "text": "安装防尘套件后最高运行速度限制为1.2 m/s。"
+      }
+    ]
+  },
+  {
+    "case_id": "robot_r410p_04",
+    "family": "robot_r410p",
+    "domain": "product",
+    "category": "unanswerable",
+    "question": "R-410P售价含税是多少？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "vision_v210_01",
+    "family": "vision_v210",
+    "domain": "product",
+    "category": "exact_identifier",
+    "question": "V-210的图像像素尺寸是多少？",
+    "answerable": true,
+    "expected_answer": "1920×1080",
+    "expected_sources": [
+      "vision_v210.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "vision_v210.md",
+        "text": "V-210图像分辨率为1920×1080像素。"
+      }
+    ]
+  },
+  {
+    "case_id": "vision_v210_02",
+    "family": "vision_v210",
+    "domain": "product",
+    "category": "paraphrase",
+    "question": "V-210在标准模式每秒最多能采多少幅图？",
+    "answerable": true,
+    "expected_answer": "30帧",
+    "expected_sources": [
+      "vision_v210.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "vision_v210.md",
+        "text": "V-210最大采集速率为30帧每秒。"
+      }
+    ]
+  },
+  {
+    "case_id": "vision_v210_03",
+    "family": "vision_v210",
+    "domain": "product",
+    "category": "multi_evidence",
+    "question": "V-210高动态模式相较标准模式，最高采集速率减少多少？",
+    "answerable": true,
+    "expected_answer": "15帧每秒（30减15）",
+    "expected_sources": [
+      "vision_v210.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "vision_v210.md",
+        "text": "V-210最大采集速率为30帧每秒。"
+      },
+      {
+        "source": "vision_v210.md",
+        "text": "开启高动态范围模式时采集速率上限为15帧每秒。"
+      }
+    ]
+  },
+  {
+    "case_id": "vision_v210_04",
+    "family": "vision_v210",
+    "domain": "product",
+    "category": "unanswerable",
+    "question": "V-210的镜头焦距是多少毫米？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "backup_01",
+    "family": "backup",
+    "domain": "technical",
+    "category": "exact_fact",
+    "question": "配置数据库全量备份多久执行一次？",
+    "answerable": true,
+    "expected_answer": "每晚一次",
+    "expected_sources": [
+      "backup.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "backup.md",
+        "text": "配置数据库每晚执行一次全量备份。"
+      }
+    ]
+  },
+  {
+    "case_id": "backup_02",
+    "family": "backup",
+    "domain": "technical",
+    "category": "paraphrase",
+    "question": "备份副本默认多久过期？",
+    "answerable": true,
+    "expected_answer": "十四天",
+    "expected_sources": [
+      "backup.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "backup.md",
+        "text": "备份副本默认保留十四天。"
+      }
+    ]
+  },
+  {
+    "case_id": "backup_03",
+    "family": "backup",
+    "domain": "technical",
+    "category": "condition",
+    "question": "准备恢复配置库，执行前如何确保文件完整并隔离？",
+    "answerable": true,
+    "expected_answer": "校验SHA-256摘要，在独立目录恢复",
+    "expected_sources": [
+      "backup.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "backup.md",
+        "text": "恢复前必须校验清单中的SHA-256摘要，并在独立目录执行恢复。"
+      }
+    ]
+  },
+  {
+    "case_id": "backup_04",
+    "family": "backup",
+    "domain": "technical",
+    "category": "multi_evidence",
+    "question": "配置数据库备份副本默认保留期限与死信记录最低保留期限各是多少？",
+    "answerable": true,
+    "expected_answer": "默认十四天；至少七天",
+    "expected_sources": [
+      "backup.md",
+      "queue.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "backup.md",
+        "text": "备份副本默认保留十四天。"
+      },
+      {
+        "source": "queue.md",
+        "text": "死信记录至少保留七天。"
+      }
+    ]
+  },
+  {
+    "case_id": "queue_01",
+    "family": "queue",
+    "domain": "technical",
+    "category": "exact_fact",
+    "question": "消费失败后自动重试次数上限是多少？",
+    "answerable": true,
+    "expected_answer": "三次",
+    "expected_sources": [
+      "queue.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "queue.md",
+        "text": "消费失败的消息最多自动重试三次。"
+      }
+    ]
+  },
+  {
+    "case_id": "queue_02",
+    "family": "queue",
+    "domain": "technical",
+    "category": "paraphrase",
+    "question": "进入死信队列的记录至少保留多久？",
+    "answerable": true,
+    "expected_answer": "七天",
+    "expected_sources": [
+      "queue.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "queue.md",
+        "text": "死信记录至少保留七天。"
+      }
+    ]
+  },
+  {
+    "case_id": "queue_03",
+    "family": "queue",
+    "domain": "technical",
+    "category": "condition",
+    "question": "重复投递时，处理器做业务写入前应检查什么？",
+    "answerable": true,
+    "expected_answer": "幂等键",
+    "expected_sources": [
+      "queue.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "queue.md",
+        "text": "处理器必须先验证幂等键，才可执行产生业务副作用的操作。"
+      }
+    ]
+  },
+  {
+    "case_id": "queue_04",
+    "family": "queue",
+    "domain": "technical",
+    "category": "unanswerable",
+    "question": "消息队列部署了几个Broker节点？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "api_limits_01",
+    "family": "api_limits",
+    "domain": "technical",
+    "category": "exact_fact",
+    "question": "常规接口最多接收多少MiB请求正文？",
+    "answerable": true,
+    "expected_answer": "4 MiB",
+    "expected_sources": [
+      "api_limits.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "api_limits.md",
+        "text": "常规接口请求体最大为4 MiB。"
+      }
+    ]
+  },
+  {
+    "case_id": "api_limits_02",
+    "family": "api_limits",
+    "domain": "technical",
+    "category": "multi_evidence",
+    "question": "文件导入的请求体限制比常规接口多多少？",
+    "answerable": true,
+    "expected_answer": "20 MiB",
+    "expected_sources": [
+      "api_limits.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "api_limits.md",
+        "text": "常规接口请求体最大为4 MiB。"
+      },
+      {
+        "source": "api_limits.md",
+        "text": "文件导入接口请求体最大为24 MiB。"
+      }
+    ]
+  },
+  {
+    "case_id": "api_limits_03",
+    "family": "api_limits",
+    "domain": "technical",
+    "category": "condition",
+    "question": "超过上传体积限制的请求应该返回什么状态？",
+    "answerable": true,
+    "expected_answer": "HTTP 413，不进入业务处理",
+    "expected_sources": [
+      "api_limits.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "api_limits.md",
+        "text": "超过请求体上限时应返回HTTP 413，不进入业务处理。"
+      }
+    ]
+  },
+  {
+    "case_id": "api_limits_04",
+    "family": "api_limits",
+    "domain": "technical",
+    "category": "unanswerable",
+    "question": "接口每分钟允许多少次请求？",
+    "answerable": false,
+    "expected_answer": null,
+    "expected_sources": [],
+    "expected_evidence": []
+  },
+  {
+    "case_id": "calibration_01",
+    "family": "calibration",
+    "domain": "technical",
+    "category": "exact_fact",
+    "question": "扭矩传感器标准校准间隔是多少？",
+    "answerable": true,
+    "expected_answer": "九十天",
+    "expected_sources": [
+      "calibration.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "calibration.md",
+        "text": "扭矩传感器每九十天校准一次。"
+      }
+    ]
+  },
+  {
+    "case_id": "calibration_02",
+    "family": "calibration",
+    "domain": "technical",
+    "category": "paraphrase",
+    "question": "计量校准的历史记录至少留多久？",
+    "answerable": true,
+    "expected_answer": "二十四个月",
+    "expected_sources": [
+      "calibration.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "calibration.md",
+        "text": "校准记录至少保存二十四个月。"
+      }
+    ]
+  },
+  {
+    "case_id": "calibration_03",
+    "family": "calibration",
+    "domain": "technical",
+    "category": "condition",
+    "question": "刚校准一天就换了探头，还需要再次校准吗？",
+    "answerable": true,
+    "expected_answer": "需要",
+    "expected_sources": [
+      "calibration.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "calibration.md",
+        "text": "更换测量探头后必须重新校准，不受原校准周期限制。"
+      }
+    ]
+  },
+  {
+    "case_id": "calibration_04",
+    "family": "calibration",
+    "domain": "technical",
+    "category": "multi_evidence",
+    "question": "校准记录和备份副本的保存要求分别是什么？",
+    "answerable": true,
+    "expected_answer": "至少二十四个月；默认十四天",
+    "expected_sources": [
+      "backup.md",
+      "calibration.md"
+    ],
+    "expected_evidence": [
+      {
+        "source": "calibration.md",
+        "text": "校准记录至少保存二十四个月。"
+      },
+      {
+        "source": "backup.md",
+        "text": "备份副本默认保留十四天。"
+      }
+    ]
+  }
+]

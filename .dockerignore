@@ -1,8 +1,11 @@
 **
 
 !Dockerfile
-!requirements.docker.txt
+!pyproject.toml
+!uv.lock
 !docker_entrypoint.py
+!scripts/
+!scripts/privacy_admin.py
 
 !api.py
 !auth_api.py
