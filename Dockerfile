@@ -31,6 +31,7 @@ COPY knowledge_api.py platform_api.py wiki_routes.py /app/
 COPY dashboard.py knowledge_ui.py workbench_ui.py /app/
 COPY platform_ui.py ui_glass.py mcp_server.py /app/
 COPY docker_entrypoint.py /app/
+COPY scripts/privacy_admin.py /app/scripts/
 
 RUN useradd --create-home --uid 10001 knowledge && \
     mkdir -p /data /vaults && \

@@ -14,209 +14,105 @@ def choose(question, requested_k):
         return {"mode":"hybrid","top_k":min(100,max(requested_k,8)),"candidates":30,"rerank":False,"vector_weight":1.0,"keyword_weight":1.2,"reason":"short_query"}
     return {"mode":"hybrid","top_k":min(100,max(requested_k,requested_k+3)),"candidates":40,"rerank":False,"vector_weight":1.3,"keyword_weight":1.0,"reason":"semantic_query"}
 
-def approved_wiki(question,kb,limit,filters):
-    import chromadb
-    from config import VECTOR_DB_DIR
-    from core.vector_store import collection_name_for
-    client=chromadb.PersistentClient(path=str(VECTOR_DB_DIR))
-    try: collection=client.get_collection(collection_name_for(kb))
-    except chromadb.errors.NotFoundError: return []
+def approved_wiki(question, kb, limit, filters, lookup=None):
+    from core.wiki_evidence import EvidenceLookup
+
+    lookup = lookup if lookup is not None else EvidenceLookup.open(kb, filters)
+    if lookup.collection is None:
+        return []
     with closing(connect()) as db:
         from core.knowledge_graph import init
+        from core.feedback import init as init_feedback
+
         init(db)
         sql = """SELECT c.id,c.subject,c.predicate,c.value,c.evidence,c.chunk_id,r.source,r.version
                  FROM claims c JOIN revisions r ON c.revision_id=r.id
                  WHERE r.knowledge_base=? AND r.state='current' AND c.review_status='approved'
                  AND NOT EXISTS (SELECT 1 FROM graph_impact i WHERE i.knowledge_base=r.knowledge_base AND i.claim_id=c.id AND i.status='pending_revalidation')"""
         args = [kb]
-        if filters and filters.get("source"):
-            sql += " AND r.source=?"; args.append(filters["source"])
-        rows = db.execute(sql,args).fetchall()
+        if filters and filters.get('source'):
+            sql += ' AND r.source=?'
+            args.append(filters['source'])
         terms = set(tokens(question))
-        scored=[]
-        for row in rows:
-            original=collection.get(ids=[row['chunk_id']],include=['documents','metadatas'])
-            if not original['ids'] or row['evidence'] not in (original['documents'][0] or '') or original['metadatas'][0].get('source')!=row['source']:
-                continue
-            original_meta = original['metadatas'][0]
-
-            if not original_meta:
-                continue
-
-            if original_meta.get('knowledge_base') != kb:
-                continue
-
-            if any(
-                original_meta.get(key) != value
-                for key, value in (filters or {}).items()
-            ):
-                continue
-
-            overlap = len(terms & set(tokens(f"{row['subject']} {row['predicate']} {row['value']}")))
+        candidates = []
+        for row in db.execute(sql, args):
+            content = f"{row['subject']} {row['predicate']} {row['value']}"
+            overlap = len(terms & set(tokens(content)))
             if overlap:
-                scored.append((overlap,{"content":f"{row['subject']} {row['predicate']} {row['value']}","metadata":{"source":row['source'],"chunk_id":row['chunk_id'],"knowledge_base":kb,"evidence":row['evidence'],"wiki_claim_id":row['id'],"wiki_version":row['version'],"origin":"approved_wiki"},"distance":None,"bm25_score":None,"rrf_score":None,"wiki_score":overlap}))
-        from core.feedback import init as init_feedback
+                candidates.append((overlap, row, content))
         init_feedback(db)
-        curated=db.execute("SELECT * FROM curated_knowledge WHERE knowledge_base=? AND status='approved'",(kb,)).fetchall()
-        for row in curated:
-            if filters and filters.get('source') and filters['source']!=row['evidence_source']:
+        curated = []
+        for row in db.execute("SELECT * FROM curated_knowledge WHERE knowledge_base=? AND status='approved'", (kb,)):
+            if filters and filters.get('source') and filters['source'] != row['evidence_source']:
                 continue
-            originals = collection.get(
-                where={
-                    'source': {
-                        '$eq': row['evidence_source']
-                    }
-                },
-                include=['documents', 'metadatas'],
-            )
-
-            evidence_valid = any(
-                metadata
-                and metadata.get('knowledge_base') == kb
-                and row['evidence_text']
-                and row['evidence_text'] in (content or '')
-                and all(
-                    metadata.get(key) == value
-                    for key, value in (filters or {}).items()
-                )
-                for content, metadata in zip(
-                    originals.get('documents') or [],
-                    originals.get('metadatas') or [],
-                )
-            )
-
-            if not evidence_valid:
-                continue
-            overlap=len(terms & set(tokens(row['content'])))
+            overlap = len(terms & set(tokens(row['content'])))
             if overlap:
-                scored.append((overlap,{'content':row['content'],'metadata':{'source':row['evidence_source'],'chunk_id':f"curated:{row['id']}:{row['version']}",'knowledge_base':kb,'evidence':row['evidence_text'],'curated_id':row['id'],'origin':'human_reviewed'},'distance':None,'bm25_score':None,'rrf_score':None,'wiki_score':overlap}))
-        return [x for _,x in sorted(scored,key=lambda pair:pair[0],reverse=True)[:limit]]
+                curated.append((overlap, row))
 
-def record(kb,question,trace):
+    lookup.load_ids(row['chunk_id'] for _, row, _ in candidates)
+    lookup.load_sources(row['evidence_source'] for _, row in curated)
+    scored = []
+    for overlap, row, content in candidates:
+        if lookup.match(row['source'], row['evidence'], row['chunk_id']) is None:
+            continue
+        scored.append((overlap, {'content': content, 'metadata': {
+            'source': row['source'], 'chunk_id': row['chunk_id'], 'knowledge_base': kb,
+            'evidence': row['evidence'], 'wiki_claim_id': row['id'], 'wiki_version': row['version'],
+            'origin': 'approved_wiki'}, 'distance': None, 'bm25_score': None,
+            'rrf_score': None, 'wiki_score': overlap}))
+    for overlap, row in curated:
+        if lookup.match(row['evidence_source'], row['evidence_text']) is None:
+            continue
+        scored.append((overlap, {'content': row['content'], 'metadata': {
+            'source': row['evidence_source'], 'chunk_id': f"curated:{row['id']}:{row['version']}",
+            'knowledge_base': kb, 'evidence': row['evidence_text'], 'curated_id': row['id'],
+            'origin': 'human_reviewed'}, 'distance': None, 'bm25_score': None,
+            'rrf_score': None, 'wiki_score': overlap}))
+    return [item for _, item in sorted(scored, key=lambda pair: pair[0], reverse=True)[:limit]]
+
+
+def record(kb, question, trace):
+    from core.privacy import record_event
     with closing(connect()) as db:
-        db.execute("""CREATE TABLE IF NOT EXISTS adaptive_events(id INTEGER PRIMARY KEY,knowledge_base TEXT NOT NULL,question TEXT NOT NULL,trace_json TEXT NOT NULL,created_at TEXT NOT NULL)""")
-        import json
-        db.execute("INSERT INTO adaptive_events(knowledge_base,question,trace_json,created_at) VALUES(?,?,?,?)",(kb,question,json.dumps(trace),now()))
-        db.commit()
+        record_event(db, kb, question, trace, now())
 
-def resolve_wiki_evidence(kb, wiki_results, filters):
 
-    import chromadb
-
-    from config import VECTOR_DB_DIR
-    from core.vector_store import collection_name_for
+def resolve_wiki_evidence(kb, wiki_results, filters, lookup=None):
+    from core.wiki_evidence import EvidenceLookup
 
     if not wiki_results:
         return []
-
-    client = chromadb.PersistentClient(
-        path=str(VECTOR_DB_DIR)
-    )
-
-    try:
-
-        collection = client.get_collection(
-            collection_name_for(kb)
-        )
-
-    except chromadb.errors.NotFoundError:
-
+    lookup = lookup if lookup is not None else EvidenceLookup.open(kb, filters)
+    if lookup.collection is None:
         return []
-
+    relevant = [wiki for wiki in wiki_results if wiki['metadata'].get('knowledge_base') == kb]
+    lookup.load_ids(wiki['metadata'].get('chunk_id') for wiki in relevant
+                    if wiki['metadata'].get('origin') != 'human_reviewed')
+    lookup.load_sources(wiki['metadata'].get('source') for wiki in relevant
+                        if wiki['metadata'].get('origin') == 'human_reviewed')
     grouped = {}
-
-    for wiki in wiki_results:
-
-        metadata = wiki["metadata"]
-
-        source = metadata.get("source")
-        evidence = metadata.get("evidence")
-        chunk_id = metadata.get("chunk_id")
-
+    for wiki in relevant:
+        metadata = wiki['metadata']
+        source, evidence = metadata.get('source'), metadata.get('evidence')
+        chunk_id = metadata.get('chunk_id')
         if not source or not evidence:
             continue
-
-        if metadata.get("knowledge_base") != kb:
+        curated = metadata.get('origin') == 'human_reviewed'
+        if not curated and not chunk_id:
             continue
-
-        # 人工整理知识需要映射到真实原始分块
-        if metadata.get("origin") == "human_reviewed":
-
-            records = collection.get(
-                where={"source": {"$eq": source}},
-                include=["documents", "metadatas"],
-            )
-
-        else:
-
-            if not chunk_id:
-                continue
-
-            records = collection.get(
-                ids=[chunk_id],
-                include=["documents", "metadatas"],
-            )
-
-        rows = zip(
-            records.get("ids") or [],
-            records.get("documents") or [],
-            records.get("metadatas") or [],
-        )
-
-        for original_id, content, original_meta in rows:
-
-            if not content or not original_meta:
-                continue
-
-            if original_meta.get("knowledge_base") != kb:
-                continue
-
-            if original_meta.get("source") != source:
-                continue
-
-            if evidence not in content:
-                continue
-
-            if any(
-                original_meta.get(key) != value
-                for key, value in (filters or {}).items()
-            ):
-                continue
-
-            real_id = original_meta.get("chunk_id")
-
-            if not real_id or real_id != original_id:
-                continue
-
-            match = {
-                "statement": wiki["content"],
-                "evidence": evidence,
-                "claim_id": metadata.get("wiki_claim_id"),
-                "version": metadata.get("wiki_version"),
-                "curated_id": metadata.get("curated_id"),
-                "origin": metadata.get("origin"),
-            }
-
-            if real_id not in grouped:
-
-                grouped[real_id] = {
-                    "content": content,
-                    "metadata": dict(original_meta),
-                    "distance": None,
-                    "bm25_score": None,
-                    "rrf_score": None,
-                    "wiki_matches": [],
-                }
-
-            if match not in grouped[real_id]["wiki_matches"]:
-
-                grouped[real_id]["wiki_matches"].append(
-                    match
-                )
-
-            # 每条 Wiki 证据只映射一次
-            break
-
+        row = lookup.match(source, evidence, None if curated else chunk_id)
+        if row is None:
+            continue
+        real_id, content, original_meta = row
+        match = {'statement': wiki['content'], 'evidence': evidence,
+                 'claim_id': metadata.get('wiki_claim_id'), 'version': metadata.get('wiki_version'),
+                 'curated_id': metadata.get('curated_id'), 'origin': metadata.get('origin')}
+        if real_id not in grouped:
+            grouped[real_id] = {'content': content, 'metadata': dict(original_meta),
+                                'distance': None, 'bm25_score': None, 'rrf_score': None,
+                                'wiki_matches': []}
+        if match not in grouped[real_id]['wiki_matches']:
+            grouped[real_id]['wiki_matches'].append(match)
     return list(grouped.values())
 
 
@@ -429,11 +325,15 @@ def retrieve_adaptive(
                 seen.add(key)
 
     # 第三阶段：经过审核的 Wiki 检索
+    from core.wiki_evidence import EvidenceLookup
+
+    lookup = EvidenceLookup.open(kb, filters)
     wiki = approved_wiki(
         question,
         kb,
         min(100, plan["candidates"]),
         filters,
+        lookup=lookup,
     )
 
     # 第四阶段：映射并检查原始证据
@@ -441,6 +341,7 @@ def retrieve_adaptive(
         kb,
         wiki,
         filters,
+        lookup=lookup,
     )
 
     # 第五阶段：统一排名融合

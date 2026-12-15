@@ -45,7 +45,7 @@ The V1.1 benchmark will publish a fixed corpus, 80 internally constructed questi
 - Rule routing and evidence fusion are not learned confidence estimation. Retrieval can return irrelevant text, even for an unanswerable query.
 - Knowledge lifecycle management is human-reviewed. SQLite and ChromaDB do not share an atomic transaction; index consistency under failures is a future engineering focus.
 - The system is a single-instance engineering prototype for local or self-hosted use. No production security audit or external-corpus generalization claim has been made.
-- Generation and knowledge extraction send configured context to an external model provider if one is used. The full privacy inventory and retention controls are being implemented for V1.1.
+- Generation and knowledge extraction send configured context to an external model provider if one is used. See [data inventory, retention and offline purge](docs/PRIVACY.md) for the current privacy controls and their limitations.
 
 ## Quick start
 

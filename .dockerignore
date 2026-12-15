@@ -3,6 +3,8 @@
 !Dockerfile
 !requirements.docker.txt
 !docker_entrypoint.py
+!scripts/
+!scripts/privacy_admin.py
 
 !api.py
 !auth_api.py

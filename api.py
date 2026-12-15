@@ -45,6 +45,8 @@ app.add_middleware(BoundedBodyMiddleware)
 @app.on_event("startup")
 def start_task_center():
     auth.init()
+    from core.privacy import startup_cleanup
+    startup_cleanup()
     recover_tasks()
 
 # 统一请求数据结构
@@ -236,9 +238,11 @@ def ask(request: SearchRequest, context: Request):
             rerank_model=request.rerank_model,
             attachment_results=attachment_results,
         )
+        from core.privacy import enabled
         if (
             result.get("status") == "no_evidence"
             and not request.attachments
+            and enabled("UKP_AUTO_GAP_FEEDBACK")
         ):
             from core.feedback import submit as submit_feedback
             submit_feedback(request.knowledge_base,"gap",request.question)
