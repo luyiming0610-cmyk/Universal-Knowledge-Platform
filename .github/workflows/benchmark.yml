@@ -1,5 +1,8 @@
 name: Model Benchmark
 on:
+  push:
+    branches:
+      - feat/v1.1-p0-hardening
   schedule:
     - cron: '23 3 * * 1'
   workflow_dispatch:
