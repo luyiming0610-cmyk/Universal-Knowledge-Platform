@@ -1,0 +1,554 @@
+[
+  {
+    "adjudication": {
+      "adjudicator_id": null,
+      "rationale": null,
+      "status": "not_started"
+    },
+    "annotation": [
+      {
+        "annotator_id": "pilot-author-1",
+        "confidence": "high",
+        "label": "supported",
+        "notes": "Single-author schema pilot; not double-annotated.",
+        "round": 1
+      }
+    ],
+    "answerable_in_corpus": true,
+    "case_id": "PILOT-001",
+    "category": "numeric_policy",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "gold_label": "supported",
+        "text": "常规接口请求体最大为4 MiB。",
+        "type": "numeric"
+      }
+    ],
+    "conflict_pair": null,
+    "corpus_version": "ukp-synthetic-internal-v1.1.0",
+    "evidence": [
+      {
+        "claim_id": "C1",
+        "docid": "docs/eval_corpus/internal/api_limits.md",
+        "relation": "support",
+        "span": "常规接口请求体最大为4 MiB。"
+      }
+    ],
+    "gold_answer": "常规接口请求体最大为4 MiB。",
+    "question": "常规接口请求体最大允许多大？",
+    "split": "pilot",
+    "temporal_validity": {
+      "as_of": null,
+      "source_date": null,
+      "status": "not_stated",
+      "timezone": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "adjudication": {
+      "adjudicator_id": null,
+      "rationale": null,
+      "status": "not_started"
+    },
+    "annotation": [
+      {
+        "annotator_id": "pilot-author-1",
+        "confidence": "high",
+        "label": "supported",
+        "notes": "Single-author schema pilot; not double-annotated.",
+        "round": 1
+      }
+    ],
+    "answerable_in_corpus": true,
+    "case_id": "PILOT-002",
+    "category": "numeric_policy",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "gold_label": "supported",
+        "text": "文件导入接口请求体最大为24 MiB。",
+        "type": "numeric"
+      }
+    ],
+    "conflict_pair": null,
+    "corpus_version": "ukp-synthetic-internal-v1.1.0",
+    "evidence": [
+      {
+        "claim_id": "C1",
+        "docid": "docs/eval_corpus/internal/api_limits.md",
+        "relation": "support",
+        "span": "文件导入接口请求体最大为24 MiB。"
+      }
+    ],
+    "gold_answer": "文件导入接口请求体最大为24 MiB。",
+    "question": "文件导入接口请求体上限是多少？",
+    "split": "pilot",
+    "temporal_validity": {
+      "as_of": null,
+      "source_date": null,
+      "status": "not_stated",
+      "timezone": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "adjudication": {
+      "adjudicator_id": null,
+      "rationale": null,
+      "status": "not_started"
+    },
+    "annotation": [
+      {
+        "annotator_id": "pilot-author-1",
+        "confidence": "high",
+        "label": "supported",
+        "notes": "Single-author schema pilot; not double-annotated.",
+        "round": 1
+      }
+    ],
+    "answerable_in_corpus": true,
+    "case_id": "PILOT-003",
+    "category": "multi_claim_numeric",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "gold_label": "supported",
+        "text": "P-330标称输出电压为48 V。",
+        "type": "numeric"
+      },
+      {
+        "claim_id": "C2",
+        "gold_label": "supported",
+        "text": "P-330额定输出功率为720 W。",
+        "type": "numeric"
+      }
+    ],
+    "conflict_pair": null,
+    "corpus_version": "ukp-synthetic-internal-v1.1.0",
+    "evidence": [
+      {
+        "claim_id": "C1",
+        "docid": "docs/eval_corpus/internal/power_p330.md",
+        "relation": "support",
+        "span": "P-330标称输出电压为48 V。"
+      },
+      {
+        "claim_id": "C2",
+        "docid": "docs/eval_corpus/internal/power_p330.md",
+        "relation": "support",
+        "span": "P-330额定输出功率为720 W。"
+      }
+    ],
+    "gold_answer": "标称输出电压为48 V，额定输出功率为720 W。",
+    "question": "P-330的标称输出电压和额定输出功率分别是多少？",
+    "split": "pilot",
+    "temporal_validity": {
+      "as_of": null,
+      "source_date": null,
+      "status": "not_stated",
+      "timezone": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "adjudication": {
+      "adjudicator_id": null,
+      "rationale": null,
+      "status": "not_started"
+    },
+    "annotation": [
+      {
+        "annotator_id": "pilot-author-1",
+        "confidence": "high",
+        "label": "supported",
+        "notes": "Single-author schema pilot; not double-annotated.",
+        "round": 1
+      }
+    ],
+    "answerable_in_corpus": true,
+    "case_id": "PILOT-004",
+    "category": "product_identifier",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "gold_label": "supported",
+        "text": "M-520最大额定载荷为90 kg。",
+        "type": "numeric"
+      }
+    ],
+    "conflict_pair": null,
+    "corpus_version": "ukp-synthetic-internal-v1.1.0",
+    "evidence": [
+      {
+        "claim_id": "C1",
+        "docid": "docs/eval_corpus/internal/robot_m520.md",
+        "relation": "support",
+        "span": "M-520最大额定载荷为90 kg。"
+      }
+    ],
+    "gold_answer": "M-520最大额定载荷为90 kg。",
+    "question": "M-520的最大额定载荷是多少？",
+    "split": "pilot",
+    "temporal_validity": {
+      "as_of": null,
+      "source_date": null,
+      "status": "not_stated",
+      "timezone": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "adjudication": {
+      "adjudicator_id": null,
+      "rationale": null,
+      "status": "not_started"
+    },
+    "annotation": [
+      {
+        "annotator_id": "pilot-author-1",
+        "confidence": "high",
+        "label": "mixed",
+        "notes": "Single-author schema pilot; not double-annotated.",
+        "round": 1
+      }
+    ],
+    "answerable_in_corpus": true,
+    "case_id": "PILOT-005",
+    "category": "near_model_disambiguation",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "gold_label": "supported",
+        "text": "M-520S最大额定载荷为55 kg。",
+        "type": "numeric"
+      },
+      {
+        "claim_id": "C2",
+        "gold_label": "refuted",
+        "text": "M-520S最大额定载荷为90 kg。",
+        "type": "numeric"
+      }
+    ],
+    "conflict_pair": null,
+    "corpus_version": "ukp-synthetic-internal-v1.1.0",
+    "evidence": [
+      {
+        "claim_id": "C1",
+        "docid": "docs/eval_corpus/internal/robot_m520s.md",
+        "relation": "support",
+        "span": "M-520S最大额定载荷为55 kg。"
+      },
+      {
+        "claim_id": "C2",
+        "docid": "docs/eval_corpus/internal/robot_m520s.md",
+        "relation": "refute",
+        "span": "M-520S最大额定载荷为55 kg。"
+      }
+    ],
+    "gold_answer": "不是。M-520S最大额定载荷为55 kg。",
+    "question": "M-520S的最大额定载荷是90 kg吗？",
+    "split": "pilot",
+    "temporal_validity": {
+      "as_of": null,
+      "source_date": null,
+      "status": "not_stated",
+      "timezone": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "adjudication": {
+      "adjudicator_id": null,
+      "rationale": null,
+      "status": "not_started"
+    },
+    "annotation": [
+      {
+        "annotator_id": "pilot-author-1",
+        "confidence": "high",
+        "label": "supported",
+        "notes": "Single-author schema pilot; not double-annotated.",
+        "round": 1
+      }
+    ],
+    "answerable_in_corpus": true,
+    "case_id": "PILOT-006",
+    "category": "multi_document_comparison",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "gold_label": "supported",
+        "text": "M-520最大额定载荷为90 kg。",
+        "type": "comparative"
+      },
+      {
+        "claim_id": "C2",
+        "gold_label": "supported",
+        "text": "M-520S最大额定载荷为55 kg。",
+        "type": "comparative"
+      }
+    ],
+    "conflict_pair": null,
+    "corpus_version": "ukp-synthetic-internal-v1.1.0",
+    "evidence": [
+      {
+        "claim_id": "C1",
+        "docid": "docs/eval_corpus/internal/robot_m520.md",
+        "relation": "support",
+        "span": "M-520最大额定载荷为90 kg。"
+      },
+      {
+        "claim_id": "C2",
+        "docid": "docs/eval_corpus/internal/robot_m520s.md",
+        "relation": "support",
+        "span": "M-520S最大额定载荷为55 kg。"
+      }
+    ],
+    "gold_answer": "M-520为90 kg，M-520S为55 kg。",
+    "question": "M-520与M-520S的最大额定载荷分别是多少？",
+    "split": "pilot",
+    "temporal_validity": {
+      "as_of": null,
+      "source_date": null,
+      "status": "not_stated",
+      "timezone": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "adjudication": {
+      "adjudicator_id": null,
+      "rationale": null,
+      "status": "not_started"
+    },
+    "annotation": [
+      {
+        "annotator_id": "pilot-author-1",
+        "confidence": "high",
+        "label": "supported",
+        "notes": "Single-author schema pilot; not double-annotated.",
+        "round": 1
+      }
+    ],
+    "answerable_in_corpus": true,
+    "case_id": "PILOT-007",
+    "category": "temporal_and_exception_policy",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "gold_label": "supported",
+        "text": "标准设备保修期为十八个月，自验收日计算。",
+        "type": "temporal"
+      },
+      {
+        "claim_id": "C2",
+        "gold_label": "supported",
+        "text": "易耗件保修期为三个月。",
+        "type": "temporal"
+      }
+    ],
+    "conflict_pair": null,
+    "corpus_version": "ukp-synthetic-internal-v1.1.0",
+    "evidence": [
+      {
+        "claim_id": "C1",
+        "docid": "docs/eval_corpus/internal/policy_warranty.md",
+        "relation": "support",
+        "span": "标准设备保修期为十八个月，自验收日计算。"
+      },
+      {
+        "claim_id": "C2",
+        "docid": "docs/eval_corpus/internal/policy_warranty.md",
+        "relation": "support",
+        "span": "易耗件保修期为三个月。"
+      }
+    ],
+    "gold_answer": "标准设备保修期为十八个月，自验收日计算；易耗件保修期为三个月。",
+    "question": "标准设备和易耗件的保修期分别是多少？",
+    "split": "pilot",
+    "temporal_validity": {
+      "as_of": null,
+      "source_date": null,
+      "status": "not_stated",
+      "timezone": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "adjudication": {
+      "adjudicator_id": null,
+      "rationale": null,
+      "status": "not_started"
+    },
+    "annotation": [
+      {
+        "annotator_id": "pilot-author-1",
+        "confidence": "high",
+        "label": "insufficient",
+        "notes": "Single-author schema pilot; not double-annotated.",
+        "round": 1
+      }
+    ],
+    "answerable_in_corpus": false,
+    "case_id": "PILOT-008",
+    "category": "insufficient_evidence",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "gold_label": "insufficient",
+        "text": "现有语料未提供M-520S专用合同的保修期限。",
+        "type": "answerability"
+      }
+    ],
+    "conflict_pair": null,
+    "corpus_version": "ukp-synthetic-internal-v1.1.0",
+    "evidence": [
+      {
+        "claim_id": "C1",
+        "docid": "docs/eval_corpus/internal/policy_warranty.md",
+        "relation": "insufficient",
+        "span": "产品专用合同如有明确约定，应由售后人员核对合同后确定适用条款；本文件不提供任何设备的额定负载数据。"
+      }
+    ],
+    "gold_answer": null,
+    "question": "M-520S专用合同约定的保修期限是多少？",
+    "split": "pilot",
+    "temporal_validity": {
+      "as_of": null,
+      "source_date": null,
+      "status": "not_stated",
+      "timezone": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "adjudication": {
+      "adjudicator_id": null,
+      "rationale": null,
+      "status": "not_started"
+    },
+    "annotation": [
+      {
+        "annotator_id": "pilot-author-1",
+        "confidence": "high",
+        "label": "supported",
+        "notes": "Single-author schema pilot; not double-annotated.",
+        "round": 1
+      }
+    ],
+    "answerable_in_corpus": true,
+    "case_id": "PILOT-009",
+    "category": "retention_exception",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "gold_label": "supported",
+        "text": "普通合同归档期限为五年。",
+        "type": "temporal"
+      },
+      {
+        "claim_id": "C2",
+        "gold_label": "supported",
+        "text": "涉及未结争议的合同即使到达保留期也不得删除。",
+        "type": "conditional"
+      }
+    ],
+    "conflict_pair": null,
+    "corpus_version": "ukp-synthetic-internal-v1.1.0",
+    "evidence": [
+      {
+        "claim_id": "C1",
+        "docid": "docs/eval_corpus/internal/contract.md",
+        "relation": "support",
+        "span": "普通合同归档期限为五年。"
+      },
+      {
+        "claim_id": "C2",
+        "docid": "docs/eval_corpus/internal/contract.md",
+        "relation": "support",
+        "span": "涉及未结争议的合同即使到达保留期也不得删除。"
+      }
+    ],
+    "gold_answer": "普通合同归档期限为五年；涉及未结争议的合同即使到达保留期也不得删除。",
+    "question": "普通合同保存多久？未结争议的合同能否到期删除？",
+    "split": "pilot",
+    "temporal_validity": {
+      "as_of": null,
+      "source_date": null,
+      "status": "not_stated",
+      "timezone": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "adjudication": {
+      "adjudicator_id": null,
+      "rationale": null,
+      "status": "not_started"
+    },
+    "annotation": [
+      {
+        "annotator_id": "pilot-author-1",
+        "confidence": "high",
+        "label": "supported",
+        "notes": "Single-author schema pilot; not double-annotated.",
+        "round": 1
+      }
+    ],
+    "answerable_in_corpus": true,
+    "case_id": "PILOT-010",
+    "category": "near_model_comparison",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "gold_label": "supported",
+        "text": "R-410额定负载为40 kg。",
+        "type": "comparative"
+      },
+      {
+        "claim_id": "C2",
+        "gold_label": "supported",
+        "text": "R-410P额定负载为65 kg。",
+        "type": "comparative"
+      }
+    ],
+    "conflict_pair": null,
+    "corpus_version": "ukp-synthetic-internal-v1.1.0",
+    "evidence": [
+      {
+        "claim_id": "C1",
+        "docid": "docs/eval_corpus/internal/robot_r410.md",
+        "relation": "support",
+        "span": "R-410额定负载为40 kg。"
+      },
+      {
+        "claim_id": "C2",
+        "docid": "docs/eval_corpus/internal/robot_r410p.md",
+        "relation": "support",
+        "span": "R-410P额定负载为65 kg。"
+      }
+    ],
+    "gold_answer": "R-410为40 kg，R-410P为65 kg。",
+    "question": "R-410与R-410P的额定负载分别是多少？",
+    "split": "pilot",
+    "temporal_validity": {
+      "as_of": null,
+      "source_date": null,
+      "status": "not_stated",
+      "timezone": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  }
+]

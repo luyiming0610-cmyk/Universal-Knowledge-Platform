@@ -1,0 +1,90 @@
+{
+  "candidate_pool_plan": {
+    "actual_pool_size": 55129,
+    "deduplicate_key": "docid",
+    "pool_definition": "all unique train+dev qrels docids union deterministic corpus random sample",
+    "pool_docids_sha256": "d8b78745f4030dcea0a7f4eb4e81801b3af54f83cdbec554ef2622a91d166a3e",
+    "random_sample_algorithm": "stream gzip JSONL shards; SHA256(docid + NUL + seed); retain smallest N hashes with fixed-size heap",
+    "random_sample_docids_sha256": "c40e5025abefd87a379a28c299668ec44976e687c17f5b609ed10b4555789f73",
+    "random_sample_seed": "ukp-v1.2-miracl-zh-random-pool-v1",
+    "random_sample_selected": 40000,
+    "random_sample_target": 40000,
+    "sort_order": "lexicographic docid before indexing",
+    "status": "frozen; generated from locked MIRACL revisions"
+  },
+  "dataset": "MIRACL v1.0",
+  "full_corpus_bm25_anchor": {
+    "index_id": "miracl-v1.0-zh",
+    "metrics": [
+      "nDCG@10",
+      "Recall@100"
+    ],
+    "paper_reference": {
+      "Recall@100": 0.56,
+      "nDCG@10": 0.18
+    },
+    "query_count": 393,
+    "separate_from_primary_1200_records": true
+  },
+  "judged_passage_union": {
+    "judgment_rows_train_plus_dev": 17041,
+    "note": "Judgment rows are not unique passage count.",
+    "unique_docids_train_plus_dev": 15243
+  },
+  "language": "zh",
+  "metrics": {
+    "aggregation": "per-query macro average",
+    "diagnostics": [
+      "Hit@1",
+      "Recall@5",
+      "Precision@5",
+      "Full-Evidence@100"
+    ],
+    "primary": [
+      "nDCG@10",
+      "MRR@10",
+      "Recall@100"
+    ],
+    "ranking_depth_saved": 100,
+    "uncertainty": "paired query-level bootstrap, 10000 resamples, fixed seed"
+  },
+  "official_statistics": {
+    "corpus_passages": 4934368,
+    "dev_judgments": 3928,
+    "dev_queries": 393,
+    "train_judgments": 13113,
+    "train_queries": 1312
+  },
+  "primary_run_count": 1200,
+  "retrieval_modes": [
+    "vector",
+    "bm25",
+    "hybrid_rrf",
+    "hybrid_rerank",
+    "query_aware_rule_routing"
+  ],
+  "schema_version": 1,
+  "scope": "closed-pool subset; not an official MIRACL leaderboard result",
+  "selected_queries": {
+    "counts": {
+      "development": 120,
+      "holdout": 60,
+      "validation": 60
+    },
+    "query_ids_sha256": "1f6a275e10fdb51aa5f43b503c33f5e460f03fd23807f2517a91c2c15b90c4bf",
+    "selected_positive_qrels_rows": 532,
+    "selected_qrels_rows": 2398,
+    "selected_qrels_sha256": "47763af2b3ed02efff66dc540063b97a05a318275247cc2fff694e62908973b6",
+    "selection_seed": "ukp-v1.2-miracl-zh-split-v1",
+    "source_split": {
+      "development": "official train",
+      "holdout": "official dev",
+      "validation": "official train"
+    },
+    "total": 240
+  },
+  "source_revisions": {
+    "miracl/miracl": "5be20db9509754dadad47689368639fcec739c00",
+    "miracl/miracl-corpus": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d"
+  }
+}

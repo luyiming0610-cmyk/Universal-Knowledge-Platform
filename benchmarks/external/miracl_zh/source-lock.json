@@ -1,0 +1,191 @@
+{
+  "files": [
+    {
+      "kind": "dataset_card",
+      "path": "README.md",
+      "repo_id": "miracl/miracl",
+      "revision": "5be20db9509754dadad47689368639fcec739c00",
+      "row_count": 110,
+      "sha256": "218fdac67872c9732e8b35416c650582837c27923a7e579ab2d4f446a3199218",
+      "size_bytes": 3557
+    },
+    {
+      "kind": "topics_tsv",
+      "path": "miracl-v1.0-zh/topics/topics.miracl-v1.0-zh-train.tsv",
+      "repo_id": "miracl/miracl",
+      "revision": "5be20db9509754dadad47689368639fcec739c00",
+      "row_count": 1312,
+      "sha256": "29b48dce378550889a87f27f81cba2ed5cae345052dd63d576e6ec7d7e933aeb",
+      "size_bytes": 57079
+    },
+    {
+      "kind": "qrels_tsv",
+      "path": "miracl-v1.0-zh/qrels/qrels.miracl-v1.0-zh-train.tsv",
+      "repo_id": "miracl/miracl",
+      "revision": "5be20db9509754dadad47689368639fcec739c00",
+      "row_count": 13113,
+      "sha256": "0ad7a35722803798058be9e4a8690b74b255591539f51827d49a1849a8585ee9",
+      "size_bytes": 314756
+    },
+    {
+      "kind": "topics_tsv",
+      "path": "miracl-v1.0-zh/topics/topics.miracl-v1.0-zh-dev.tsv",
+      "repo_id": "miracl/miracl",
+      "revision": "5be20db9509754dadad47689368639fcec739c00",
+      "row_count": 393,
+      "sha256": "5b284a9aabf08bb2d1c88ed7ea276025c9d23846457c5350dc8d391b5e0d0a13",
+      "size_bytes": 16903
+    },
+    {
+      "kind": "qrels_tsv",
+      "path": "miracl-v1.0-zh/qrels/qrels.miracl-v1.0-zh-dev.tsv",
+      "repo_id": "miracl/miracl",
+      "revision": "5be20db9509754dadad47689368639fcec739c00",
+      "row_count": 3928,
+      "sha256": "5546474d3dc8139014e6571e9f4041848bb0a314ca6d2d4bac708174d71c59eb",
+      "size_bytes": 94140
+    },
+    {
+      "kind": "dataset_card",
+      "path": "README.md",
+      "repo_id": "miracl/miracl-corpus",
+      "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+      "row_count": 98,
+      "sha256": "e8779ef1087590dae1d74396ca575e792f3fd1a3bcf2aa3caf6b2733c4f41bad",
+      "size_bytes": 6851
+    },
+    {
+      "kind": "corpus_jsonl_gzip",
+      "path": "miracl-corpus-v1.0-zh/docs-0.jsonl.gz",
+      "repo_id": "miracl/miracl-corpus",
+      "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+      "row_count": 500000,
+      "sha256": "b036ba6a927a4598b314de55a1de200d2a619b28b4327f49e97ec4233d324827",
+      "size_bytes": 97061486
+    },
+    {
+      "kind": "corpus_jsonl_gzip",
+      "path": "miracl-corpus-v1.0-zh/docs-1.jsonl.gz",
+      "repo_id": "miracl/miracl-corpus",
+      "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+      "row_count": 500000,
+      "sha256": "d6db9e242bdebeac76f586c0ec9a6301a9ec4a52c64c71949945ba5983467506",
+      "size_bytes": 85538355
+    },
+    {
+      "kind": "corpus_jsonl_gzip",
+      "path": "miracl-corpus-v1.0-zh/docs-2.jsonl.gz",
+      "repo_id": "miracl/miracl-corpus",
+      "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+      "row_count": 500000,
+      "sha256": "29f1b1e3bec59770367be71d1698a7afaf7efb8006d168d40a2815025c8d1b43",
+      "size_bytes": 80287705
+    },
+    {
+      "kind": "corpus_jsonl_gzip",
+      "path": "miracl-corpus-v1.0-zh/docs-3.jsonl.gz",
+      "repo_id": "miracl/miracl-corpus",
+      "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+      "row_count": 500000,
+      "sha256": "9cfc76c7f9ec9edc12d351913ba0f33a96d496a7449b46a6488f77668acf178d",
+      "size_bytes": 76098139
+    },
+    {
+      "kind": "corpus_jsonl_gzip",
+      "path": "miracl-corpus-v1.0-zh/docs-4.jsonl.gz",
+      "repo_id": "miracl/miracl-corpus",
+      "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+      "row_count": 500000,
+      "sha256": "d47cef57928c3452d95cc8499dea37ce6e589808a9315ab2cf9809a23fe349b5",
+      "size_bytes": 60594024
+    },
+    {
+      "kind": "corpus_jsonl_gzip",
+      "path": "miracl-corpus-v1.0-zh/docs-5.jsonl.gz",
+      "repo_id": "miracl/miracl-corpus",
+      "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+      "row_count": 500000,
+      "sha256": "17e1d4bf36d3992ccf5c519522ed1dcf896cb72772907e973bfcf1b2dd993e28",
+      "size_bytes": 50492481
+    },
+    {
+      "kind": "corpus_jsonl_gzip",
+      "path": "miracl-corpus-v1.0-zh/docs-6.jsonl.gz",
+      "repo_id": "miracl/miracl-corpus",
+      "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+      "row_count": 500000,
+      "sha256": "4b3cdc7aeefc01ca4c2f55ba16ac80d773393068b78d4f971fc3c25c6fb9a859",
+      "size_bytes": 76002940
+    },
+    {
+      "kind": "corpus_jsonl_gzip",
+      "path": "miracl-corpus-v1.0-zh/docs-7.jsonl.gz",
+      "repo_id": "miracl/miracl-corpus",
+      "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+      "row_count": 500000,
+      "sha256": "e7541af8c2fb7a96cff271e06047f0b4f00372b205735fabeed6217f9a7bb334",
+      "size_bytes": 71709349
+    },
+    {
+      "kind": "corpus_jsonl_gzip",
+      "path": "miracl-corpus-v1.0-zh/docs-8.jsonl.gz",
+      "repo_id": "miracl/miracl-corpus",
+      "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+      "row_count": 500000,
+      "sha256": "f456671170b8286ede8f81feb9d365750af5027465399f63445a441fc96c41a7",
+      "size_bytes": 72069621
+    },
+    {
+      "kind": "corpus_jsonl_gzip",
+      "path": "miracl-corpus-v1.0-zh/docs-9.jsonl.gz",
+      "repo_id": "miracl/miracl-corpus",
+      "revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d",
+      "row_count": 434368,
+      "sha256": "6c8193e14aafd93fb1ee57eac4f1171a44a0c975ebdefd6e9df1903c1b2fd7ca",
+      "size_bytes": 63401726
+    }
+  ],
+  "license_notes": {
+    "passage_text": "Wikipedia-derived; comply with applicable CC BY-SA attribution/share-alike terms.",
+    "redistribution": "No MIRACL passage text or full corpus is committed to this repository.",
+    "topics_and_qrels_metadata": "Hugging Face dataset card declares Apache-2.0."
+  },
+  "locked_at_utc": "2026-12-15T11:06:54.867882+00:00",
+  "production_models": {
+    "embedding": {
+      "repo_id": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42"
+    },
+    "reranker": {
+      "repo_id": "cross-encoder/mmarco-mMiniLMv2-L12-H384-v1",
+      "revision": "1427fd652930e4ba29e8149678df786c240d8825"
+    }
+  },
+  "repositories": {
+    "miracl/miracl": {
+      "repo_type": "dataset",
+      "requested_ref": "main",
+      "resolved_revision": "5be20db9509754dadad47689368639fcec739c00"
+    },
+    "miracl/miracl-corpus": {
+      "repo_type": "dataset",
+      "requested_ref": "main",
+      "resolved_revision": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d"
+    }
+  },
+  "runtime": {
+    "packages": {
+      "chromadb": "1.5.9",
+      "huggingface-hub": "2.6.0",
+      "jieba": "0.42.1",
+      "langchain-chroma": "1.2.0",
+      "pyserini": null,
+      "rank-bm25": "0.2.2",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0+cpu"
+    },
+    "platform": "Windows-10-10.0.19045-SP0",
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]"
+  },
+  "schema_version": 1
+}
