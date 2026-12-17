@@ -1,6 +1,6 @@
 [project]
 name = "universal-knowledge-platform"
-version = "1.1.0"
+version = "1.2.0"
 description = "Self-hosted RAG workbench with knowledge lifecycle governance and MCP tool access"
 requires-python = ">=3.12,<3.13"
 license = "Apache-2.0"

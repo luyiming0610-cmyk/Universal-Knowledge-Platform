@@ -1,0 +1,52 @@
+[
+  {
+    "query": "中文有哪些语调？",
+    "query_id": "155789#0",
+    "split": "development"
+  },
+  {
+    "query": "光学显微镜有哪些作用？",
+    "query_id": "3524488#0",
+    "split": "development"
+  },
+  {
+    "query": "香港有哪些知名银行？",
+    "query_id": "228377#0",
+    "split": "development"
+  },
+  {
+    "query": "《精灵宝钻》哪一年出版？",
+    "query_id": "90702#0",
+    "split": "development"
+  },
+  {
+    "query": "国际货币基金组织总部在哪里？",
+    "query_id": "4722311#0",
+    "split": "development"
+  },
+  {
+    "query": "法国里昂工人起义哪一年爆发？",
+    "query_id": "390698#0",
+    "split": "development"
+  },
+  {
+    "query": "苏联国歌的作者是谁？",
+    "query_id": "3124089#0",
+    "split": "development"
+  },
+  {
+    "query": "双向搜索算法的发现者是谁？",
+    "query_id": "6208022#0",
+    "split": "development"
+  },
+  {
+    "query": "美国有哪些经济学专家？",
+    "query_id": "692002#0",
+    "split": "development"
+  },
+  {
+    "query": "英国古典音乐大师有哪些？",
+    "query_id": "7144930#0",
+    "split": "development"
+  }
+]

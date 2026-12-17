@@ -1,0 +1,1202 @@
+[
+  {
+    "query": "中文有哪些语调？",
+    "query_id": "155789#0",
+    "split": "development"
+  },
+  {
+    "query": "光学显微镜有哪些作用？",
+    "query_id": "3524488#0",
+    "split": "development"
+  },
+  {
+    "query": "香港有哪些知名银行？",
+    "query_id": "228377#0",
+    "split": "development"
+  },
+  {
+    "query": "《精灵宝钻》哪一年出版？",
+    "query_id": "90702#0",
+    "split": "development"
+  },
+  {
+    "query": "国际货币基金组织总部在哪里？",
+    "query_id": "4722311#0",
+    "split": "development"
+  },
+  {
+    "query": "法国里昂工人起义哪一年爆发？",
+    "query_id": "390698#0",
+    "split": "development"
+  },
+  {
+    "query": "苏联国歌的作者是谁？",
+    "query_id": "3124089#0",
+    "split": "development"
+  },
+  {
+    "query": "双向搜索算法的发现者是谁？",
+    "query_id": "6208022#0",
+    "split": "development"
+  },
+  {
+    "query": "美国有哪些经济学专家？",
+    "query_id": "692002#0",
+    "split": "development"
+  },
+  {
+    "query": "英国古典音乐大师有哪些？",
+    "query_id": "7144930#0",
+    "split": "development"
+  },
+  {
+    "query": "台湾屏东县东港镇的七角头有哪些？",
+    "query_id": "4299382#0",
+    "split": "development"
+  },
+  {
+    "query": "苏州古镇面积多大？",
+    "query_id": "7697429#0",
+    "split": "development"
+  },
+  {
+    "query": "世界有哪些汽车工业中心？",
+    "query_id": "5726961#0",
+    "split": "development"
+  },
+  {
+    "query": "红细胞有哪些功能？",
+    "query_id": "1195#0",
+    "split": "development"
+  },
+  {
+    "query": "重庆市有多少银行？",
+    "query_id": "5397933#0",
+    "split": "development"
+  },
+  {
+    "query": "拉脱维亚在哪一洲？",
+    "query_id": "4750176#0",
+    "split": "development"
+  },
+  {
+    "query": "哈雷彗星的周期是多少年？",
+    "query_id": "5051530#0",
+    "split": "development"
+  },
+  {
+    "query": "日本有哪些重工业产业？",
+    "query_id": "1383094#0",
+    "split": "development"
+  },
+  {
+    "query": "阿尔卑斯山脉有多少山峰？",
+    "query_id": "436300#0",
+    "split": "development"
+  },
+  {
+    "query": "全运会武术比赛项目有哪些？",
+    "query_id": "1149080#0",
+    "split": "development"
+  },
+  {
+    "query": "老鼠的繁殖速度有多快？",
+    "query_id": "5277965#0",
+    "split": "development"
+  },
+  {
+    "query": "五角大楼位于美国哪一城市？",
+    "query_id": "1474070#0",
+    "split": "development"
+  },
+  {
+    "query": "黄金的市场术语有哪些？",
+    "query_id": "1505848#0",
+    "split": "development"
+  },
+  {
+    "query": "韩国哪一年建国？",
+    "query_id": "3358386#0",
+    "split": "development"
+  },
+  {
+    "query": "魁北克省上一任省长是谁？",
+    "query_id": "5207228#0",
+    "split": "development"
+  },
+  {
+    "query": "《辛丑条约》有哪些不平等条约？",
+    "query_id": "5475245#0",
+    "split": "development"
+  },
+  {
+    "query": "原核生物有哪些特征？",
+    "query_id": "132785#0",
+    "split": "development"
+  },
+  {
+    "query": "菲律宾现任总统是谁？",
+    "query_id": "1390032#0",
+    "split": "development"
+  },
+  {
+    "query": "伦敦最大的地铁站在哪里？",
+    "query_id": "3815632#0",
+    "split": "development"
+  },
+  {
+    "query": "北洋水师的创始人是谁？",
+    "query_id": "362110#0",
+    "split": "development"
+  },
+  {
+    "query": "中国有哪些数学家？",
+    "query_id": "5899426#0",
+    "split": "development"
+  },
+  {
+    "query": "韩国出口的电视剧有哪些？",
+    "query_id": "4117208#0",
+    "split": "development"
+  },
+  {
+    "query": "台湾盛产哪些水果？",
+    "query_id": "2883614#0",
+    "split": "development"
+  },
+  {
+    "query": "台湾有哪些传统技艺？",
+    "query_id": "1444006#0",
+    "split": "development"
+  },
+  {
+    "query": "苏联最后一任领导人是谁？",
+    "query_id": "4244765#0",
+    "split": "development"
+  },
+  {
+    "query": "甘肃省简称什么？",
+    "query_id": "13705#0",
+    "split": "development"
+  },
+  {
+    "query": "中华民国第一任大总统是谁？",
+    "query_id": "964408#0",
+    "split": "development"
+  },
+  {
+    "query": "彩虹有几种颜色？",
+    "query_id": "5061019#0",
+    "split": "development"
+  },
+  {
+    "query": "几月份出生的人是金牛座？",
+    "query_id": "2897732#0",
+    "split": "development"
+  },
+  {
+    "query": "南极洲海岸线多长？",
+    "query_id": "3915989#0",
+    "split": "development"
+  },
+  {
+    "query": "京都有哪些景点？",
+    "query_id": "6861038#0",
+    "split": "development"
+  },
+  {
+    "query": "日本的女性向游戏有哪些种类？",
+    "query_id": "7168411#0",
+    "split": "development"
+  },
+  {
+    "query": "卡普空旗下有哪些作品？",
+    "query_id": "6181408#0",
+    "split": "development"
+  },
+  {
+    "query": "《朝花夕拾》的作者是谁？",
+    "query_id": "7515130#0",
+    "split": "development"
+  },
+  {
+    "query": "上海地区有哪些佛寺？",
+    "query_id": "1821667#0",
+    "split": "development"
+  },
+  {
+    "query": "多伦多人均GDP多少？",
+    "query_id": "3329465#0",
+    "split": "development"
+  },
+  {
+    "query": "乌克兰哪一年建国？",
+    "query_id": "5184907#0",
+    "split": "development"
+  },
+  {
+    "query": "斯大林哪一年去世？",
+    "query_id": "5188953#0",
+    "split": "development"
+  },
+  {
+    "query": "利物浦球队有哪些选手？",
+    "query_id": "650231#0",
+    "split": "development"
+  },
+  {
+    "query": "香港迪士尼有哪些景点？",
+    "query_id": "794702#0",
+    "split": "development"
+  },
+  {
+    "query": "中国的宗教信仰政策有哪些？",
+    "query_id": "1452233#0",
+    "split": "development"
+  },
+  {
+    "query": "英国国会有哪些组成部分？",
+    "query_id": "601335#0",
+    "split": "development"
+  },
+  {
+    "query": "越南国防部部长是谁？",
+    "query_id": "403243#0",
+    "split": "development"
+  },
+  {
+    "query": "河南省省委书记是谁？",
+    "query_id": "7093445#0",
+    "split": "development"
+  },
+  {
+    "query": "港铁东涌线有多长？",
+    "query_id": "513476#0",
+    "split": "development"
+  },
+  {
+    "query": "微软有哪些软件产品？",
+    "query_id": "535942#0",
+    "split": "development"
+  },
+  {
+    "query": "云南有哪些特有鸟类？",
+    "query_id": "1022676#0",
+    "split": "development"
+  },
+  {
+    "query": "戚继光有哪些典故？",
+    "query_id": "6418155#0",
+    "split": "development"
+  },
+  {
+    "query": "广州有哪些美食？",
+    "query_id": "1200687#0",
+    "split": "development"
+  },
+  {
+    "query": "台湾有哪些大学有牙医专业？",
+    "query_id": "1059962#0",
+    "split": "development"
+  },
+  {
+    "query": "日本最南端的车站是哪个？",
+    "query_id": "1178223#0",
+    "split": "development"
+  },
+  {
+    "query": "月球到地球的距离是多少？",
+    "query_id": "5455987#0",
+    "split": "development"
+  },
+  {
+    "query": "台湾最好的大学是哪一所？",
+    "query_id": "5065285#0",
+    "split": "development"
+  },
+  {
+    "query": "电影《金刚》哪一年上映？",
+    "query_id": "1274783#0",
+    "split": "development"
+  },
+  {
+    "query": "中国科学院有哪些研究所？",
+    "query_id": "1213708#0",
+    "split": "development"
+  },
+  {
+    "query": "三峡大坝位于哪里？",
+    "query_id": "5159613#0",
+    "split": "development"
+  },
+  {
+    "query": "非洲大陆有哪些热带植物？",
+    "query_id": "987688#0",
+    "split": "development"
+  },
+  {
+    "query": "编程语言有哪些分类？",
+    "query_id": "4045103#0",
+    "split": "development"
+  },
+  {
+    "query": "阿拉摩之战死伤多少人？",
+    "query_id": "5275411#0",
+    "split": "development"
+  },
+  {
+    "query": "湖北省省会是哪里？",
+    "query_id": "2894665#0",
+    "split": "development"
+  },
+  {
+    "query": "蔡依林专辑总销量是多少？",
+    "query_id": "5998687#0",
+    "split": "development"
+  },
+  {
+    "query": "中国哪位导演获得过奥斯卡金像奖？",
+    "query_id": "739697#0",
+    "split": "development"
+  },
+  {
+    "query": "清代小说可以分为哪些类型？",
+    "query_id": "257669#0",
+    "split": "development"
+  },
+  {
+    "query": "法国有哪些文学流派？",
+    "query_id": "157731#0",
+    "split": "development"
+  },
+  {
+    "query": "吃槟榔有什么危害？",
+    "query_id": "5715768#0",
+    "split": "development"
+  },
+  {
+    "query": "保加利亚有哪些邻国？",
+    "query_id": "6052892#0",
+    "split": "development"
+  },
+  {
+    "query": "英国有哪些摇滚乐队？",
+    "query_id": "922010#0",
+    "split": "development"
+  },
+  {
+    "query": "美国属于哪一时区？",
+    "query_id": "400351#0",
+    "split": "development"
+  },
+  {
+    "query": "四川省现任省委书记是谁？",
+    "query_id": "2870429#0",
+    "split": "development"
+  },
+  {
+    "query": "法国的首都位于哪里？",
+    "query_id": "6138861#0",
+    "split": "development"
+  },
+  {
+    "query": "翡翠台有哪些香港电视剧？",
+    "query_id": "1298912#0",
+    "split": "development"
+  },
+  {
+    "query": "香港有哪些会计师事务所？",
+    "query_id": "3717849#0",
+    "split": "development"
+  },
+  {
+    "query": "莉莉丝属于哪一神话体系？",
+    "query_id": "145124#0",
+    "split": "development"
+  },
+  {
+    "query": "苏维埃第一步宪法哪一年颁布？",
+    "query_id": "88812#0",
+    "split": "development"
+  },
+  {
+    "query": "新鸿基地产总裁是谁？",
+    "query_id": "6016254#0",
+    "split": "development"
+  },
+  {
+    "query": "RNA有哪些组成部分？",
+    "query_id": "5200275#0",
+    "split": "development"
+  },
+  {
+    "query": "世界最早的邮轮由哪一国家建造？",
+    "query_id": "227880#0",
+    "split": "development"
+  },
+  {
+    "query": "有机化合物有哪些特点？",
+    "query_id": "5495005#0",
+    "split": "development"
+  },
+  {
+    "query": "C语言有哪些特征？",
+    "query_id": "2889780#0",
+    "split": "development"
+  },
+  {
+    "query": "中国有哪些书号标准？",
+    "query_id": "33693#0",
+    "split": "development"
+  },
+  {
+    "query": "葡萄牙的国旗有哪些颜色？",
+    "query_id": "1185072#0",
+    "split": "development"
+  },
+  {
+    "query": "广州中医药大学有多少博士点？",
+    "query_id": "926436#0",
+    "split": "development"
+  },
+  {
+    "query": "伊拉克现任总统是谁？",
+    "query_id": "6866393#0",
+    "split": "development"
+  },
+  {
+    "query": "中国最古老的清真寺在哪里？",
+    "query_id": "5664972#0",
+    "split": "development"
+  },
+  {
+    "query": "法国有哪些奇幻小说？",
+    "query_id": "528455#0",
+    "split": "development"
+  },
+  {
+    "query": "鲨鱼有多少种类？",
+    "query_id": "6820217#0",
+    "split": "development"
+  },
+  {
+    "query": "印度面积有多大？",
+    "query_id": "2946164#0",
+    "split": "development"
+  },
+  {
+    "query": "张学友有哪些知名粤语歌？",
+    "query_id": "2752173#0",
+    "split": "development"
+  },
+  {
+    "query": "雪梨有哪些功效？",
+    "query_id": "482304#0",
+    "split": "development"
+  },
+  {
+    "query": "苯二甲酰氯有哪些功能？",
+    "query_id": "6794312#0",
+    "split": "development"
+  },
+  {
+    "query": "天主教教义是什么？",
+    "query_id": "2973441#0",
+    "split": "development"
+  },
+  {
+    "query": "360公司有哪些主营业务？",
+    "query_id": "5155987#0",
+    "split": "development"
+  },
+  {
+    "query": "台湾盛产哪些水果？",
+    "query_id": "1074204#0",
+    "split": "development"
+  },
+  {
+    "query": "最终幻想的开发公司是哪一家？",
+    "query_id": "3352326#0",
+    "split": "development"
+  },
+  {
+    "query": "后发座最亮星是什么？",
+    "query_id": "2904184#0",
+    "split": "development"
+  },
+  {
+    "query": "体型最大的海洋生物是什么？",
+    "query_id": "448303#0",
+    "split": "development"
+  },
+  {
+    "query": "德国面积最大的湖泊是哪里？",
+    "query_id": "6997960#0",
+    "split": "development"
+  },
+  {
+    "query": "福建省面积多大？",
+    "query_id": "3437759#0",
+    "split": "development"
+  },
+  {
+    "query": "耳朵有哪些结构？",
+    "query_id": "7407733#0",
+    "split": "development"
+  },
+  {
+    "query": "德川幕府的建立者是谁？",
+    "query_id": "217561#0",
+    "split": "development"
+  },
+  {
+    "query": "宁波市面积多大？",
+    "query_id": "6082084#0",
+    "split": "development"
+  },
+  {
+    "query": "中国共产党哪一年成立？",
+    "query_id": "267615#0",
+    "split": "development"
+  },
+  {
+    "query": "韩国有哪些电视剧导演？",
+    "query_id": "6921972#0",
+    "split": "development"
+  },
+  {
+    "query": "意大利有哪些服装品牌？",
+    "query_id": "1160573#0",
+    "split": "development"
+  },
+  {
+    "query": "立陶宛实行什么政治制度？",
+    "query_id": "1515295#0",
+    "split": "development"
+  },
+  {
+    "query": "蒙古语有多少使用者？",
+    "query_id": "19681#0",
+    "split": "development"
+  },
+  {
+    "query": "古希腊三贤有谁？",
+    "query_id": "185288#0",
+    "split": "development"
+  },
+  {
+    "query": "莉莉·艾伦哪一年出生？",
+    "query_id": "6291772#0",
+    "split": "development"
+  },
+  {
+    "query": "肯尼亚的总统是谁？",
+    "query_id": "4854247#0",
+    "split": "development"
+  },
+  {
+    "query": "苏联共产党哪一年成立？",
+    "query_id": "7352389#0",
+    "split": "development"
+  },
+  {
+    "query": "荷兰有哪些相邻国家？",
+    "query_id": "1582015#0",
+    "split": "holdout"
+  },
+  {
+    "query": "丹麦的国旗有哪几种颜色？",
+    "query_id": "928098#0",
+    "split": "holdout"
+  },
+  {
+    "query": "英国铁路最长多少公里？",
+    "query_id": "3913442#0",
+    "split": "holdout"
+  },
+  {
+    "query": "西班牙哪一年建国？",
+    "query_id": "5950660#0",
+    "split": "holdout"
+  },
+  {
+    "query": "电视剧《英雄》的导演是谁？",
+    "query_id": "678541#0",
+    "split": "holdout"
+  },
+  {
+    "query": "《哈利波特》的作者是谁？",
+    "query_id": "6743551#0",
+    "split": "holdout"
+  },
+  {
+    "query": "台湾有哪些城市？",
+    "query_id": "2959823#0",
+    "split": "holdout"
+  },
+  {
+    "query": "世界上的西班牙语国家有哪些？",
+    "query_id": "4805231#0",
+    "split": "holdout"
+  },
+  {
+    "query": "有哪些工作犬种类？",
+    "query_id": "4643932#0",
+    "split": "holdout"
+  },
+  {
+    "query": "天主教十诫是什么？",
+    "query_id": "6960093#0",
+    "split": "holdout"
+  },
+  {
+    "query": "司马懿的父亲是谁？",
+    "query_id": "2993422#0",
+    "split": "holdout"
+  },
+  {
+    "query": "中国发射的第一枚火箭是什么？",
+    "query_id": "1666036#0",
+    "split": "holdout"
+  },
+  {
+    "query": "我国第一台月球车叫什么名字？",
+    "query_id": "5429865#0",
+    "split": "holdout"
+  },
+  {
+    "query": "黄帝的妻子叫什么？",
+    "query_id": "3362581#0",
+    "split": "holdout"
+  },
+  {
+    "query": "梵高哪一年去世？",
+    "query_id": "624381#0",
+    "split": "holdout"
+  },
+  {
+    "query": "西藏著名佛教寺庙有哪些？",
+    "query_id": "2963736#0",
+    "split": "holdout"
+  },
+  {
+    "query": "百老汇有哪些著名剧目？",
+    "query_id": "795709#0",
+    "split": "holdout"
+  },
+  {
+    "query": "上海市普陀区有多少小学？",
+    "query_id": "7549261#0",
+    "split": "holdout"
+  },
+  {
+    "query": "日本NHK电视台有哪些经典的纪录片",
+    "query_id": "7122066#0",
+    "split": "holdout"
+  },
+  {
+    "query": "《哈利波特》的作者是谁？",
+    "query_id": "168471#0",
+    "split": "holdout"
+  },
+  {
+    "query": "关东煮是什么？",
+    "query_id": "2906995#0",
+    "split": "holdout"
+  },
+  {
+    "query": "法国最大的市镇位于哪里？",
+    "query_id": "3118436#0",
+    "split": "holdout"
+  },
+  {
+    "query": "北宋时的开国皇帝是谁？",
+    "query_id": "1065971#0",
+    "split": "holdout"
+  },
+  {
+    "query": "最大的黄道星座是哪里？",
+    "query_id": "2904340#0",
+    "split": "holdout"
+  },
+  {
+    "query": "AC米兰有哪些球员？",
+    "query_id": "5743799#0",
+    "split": "holdout"
+  },
+  {
+    "query": "东非有哪些国家？",
+    "query_id": "5679606#0",
+    "split": "holdout"
+  },
+  {
+    "query": "金庸哪一年去世？",
+    "query_id": "728414#0",
+    "split": "holdout"
+  },
+  {
+    "query": "参议院有哪些职责？",
+    "query_id": "5188801#0",
+    "split": "holdout"
+  },
+  {
+    "query": "英语的使用人数有多少？",
+    "query_id": "6551936#0",
+    "split": "holdout"
+  },
+  {
+    "query": "日本有哪些火山？",
+    "query_id": "4542237#0",
+    "split": "holdout"
+  },
+  {
+    "query": "日本连载时间最长的漫画是？",
+    "query_id": "188245#0",
+    "split": "holdout"
+  },
+  {
+    "query": "牛排有哪些种类？",
+    "query_id": "2905831#0",
+    "split": "holdout"
+  },
+  {
+    "query": "法国国旗有几种颜色？",
+    "query_id": "4215484#0",
+    "split": "holdout"
+  },
+  {
+    "query": "修正主义指什么？",
+    "query_id": "3711083#0",
+    "split": "holdout"
+  },
+  {
+    "query": "“牛头不对马嘴”是什么意思",
+    "query_id": "398674#0",
+    "split": "holdout"
+  },
+  {
+    "query": "香港警察有哪些职能？",
+    "query_id": "741921#0",
+    "split": "holdout"
+  },
+  {
+    "query": "中共中央政治局常委有哪些？",
+    "query_id": "5484720#0",
+    "split": "holdout"
+  },
+  {
+    "query": "燕麦有哪些功效？",
+    "query_id": "5476266#0",
+    "split": "holdout"
+  },
+  {
+    "query": "湖南省有哪些知名湘菜？",
+    "query_id": "3767971#0",
+    "split": "holdout"
+  },
+  {
+    "query": "大彗星面积多大？",
+    "query_id": "492229#0",
+    "split": "holdout"
+  },
+  {
+    "query": "中国第一家游戏公司是哪家？",
+    "query_id": "7019032#0",
+    "split": "holdout"
+  },
+  {
+    "query": "哲学上有哪些概念？",
+    "query_id": "5376173#0",
+    "split": "holdout"
+  },
+  {
+    "query": "南沙群岛面积多大？",
+    "query_id": "2942377#0",
+    "split": "holdout"
+  },
+  {
+    "query": "BBC有哪些争议事件？",
+    "query_id": "7691151#0",
+    "split": "holdout"
+  },
+  {
+    "query": "香港有哪些警匪片？",
+    "query_id": "392137#0",
+    "split": "holdout"
+  },
+  {
+    "query": "美国人口多少？",
+    "query_id": "3071733#0",
+    "split": "holdout"
+  },
+  {
+    "query": "集合有哪些分类？",
+    "query_id": "27939#0",
+    "split": "holdout"
+  },
+  {
+    "query": "重庆市有哪些区？",
+    "query_id": "5028923#0",
+    "split": "holdout"
+  },
+  {
+    "query": "猪肉有哪些烹饪方法？",
+    "query_id": "654709#0",
+    "split": "holdout"
+  },
+  {
+    "query": "木星有哪些特征？",
+    "query_id": "7243760#0",
+    "split": "holdout"
+  },
+  {
+    "query": "肺部有哪些功能？",
+    "query_id": "6056078#0",
+    "split": "holdout"
+  },
+  {
+    "query": "哪些人员有执法权？",
+    "query_id": "7289294#0",
+    "split": "holdout"
+  },
+  {
+    "query": "四川地形有什么特征？",
+    "query_id": "1097987#0",
+    "split": "holdout"
+  },
+  {
+    "query": "世界四大宗教是哪些？",
+    "query_id": "3038409#0",
+    "split": "holdout"
+  },
+  {
+    "query": "上海有哪些剧院？",
+    "query_id": "1065585#0",
+    "split": "holdout"
+  },
+  {
+    "query": "中国教育部哪一年成立？",
+    "query_id": "4952417#0",
+    "split": "holdout"
+  },
+  {
+    "query": "巴拿马运河全长多少？",
+    "query_id": "154940#0",
+    "split": "holdout"
+  },
+  {
+    "query": "古巴位于哪一时区？",
+    "query_id": "7092005#0",
+    "split": "holdout"
+  },
+  {
+    "query": "光绪皇帝哪一年登基？",
+    "query_id": "518277#0",
+    "split": "holdout"
+  },
+  {
+    "query": "企业秘书有哪些职责？",
+    "query_id": "4485570#0",
+    "split": "holdout"
+  },
+  {
+    "query": "美国有哪些篮球明星？",
+    "query_id": "3983260#0",
+    "split": "validation"
+  },
+  {
+    "query": "美国有哪些摇滚乐队？",
+    "query_id": "6584349#0",
+    "split": "validation"
+  },
+  {
+    "query": "加拿大魁北克属于哪一纬度？",
+    "query_id": "3534122#0",
+    "split": "validation"
+  },
+  {
+    "query": "水仙花主要分布在哪里？",
+    "query_id": "419450#0",
+    "split": "validation"
+  },
+  {
+    "query": "泰国国土面积多大？",
+    "query_id": "1781589#0",
+    "split": "validation"
+  },
+  {
+    "query": "劳德代尔堡人口多少？",
+    "query_id": "115040#0",
+    "split": "validation"
+  },
+  {
+    "query": "北极地区平均气温多少？",
+    "query_id": "4667784#0",
+    "split": "validation"
+  },
+  {
+    "query": "纳粹德国哪一年结束？",
+    "query_id": "1498163#0",
+    "split": "validation"
+  },
+  {
+    "query": "青岛有哪些农业类大学？",
+    "query_id": "3063530#0",
+    "split": "validation"
+  },
+  {
+    "query": "明初有哪些大臣？",
+    "query_id": "805990#0",
+    "split": "validation"
+  },
+  {
+    "query": "台湾有哪些城市？",
+    "query_id": "2902636#0",
+    "split": "validation"
+  },
+  {
+    "query": "香港有哪些足球队？",
+    "query_id": "566956#0",
+    "split": "validation"
+  },
+  {
+    "query": "中国传统建筑有哪些特点？",
+    "query_id": "6080465#0",
+    "split": "validation"
+  },
+  {
+    "query": "美国的国歌是什么？",
+    "query_id": "439039#0",
+    "split": "validation"
+  },
+  {
+    "query": "魏晋南北朝有哪些诗人？",
+    "query_id": "5723519#0",
+    "split": "validation"
+  },
+  {
+    "query": "中国人民解放军有哪些部门？",
+    "query_id": "6989858#0",
+    "split": "validation"
+  },
+  {
+    "query": "甘肃省省会是哪里？",
+    "query_id": "2851683#0",
+    "split": "validation"
+  },
+  {
+    "query": "参数有哪些类型？",
+    "query_id": "844055#0",
+    "split": "validation"
+  },
+  {
+    "query": "北京有哪些地标建筑？",
+    "query_id": "4490314#0",
+    "split": "validation"
+  },
+  {
+    "query": "魏晋南北朝哪一年结束？",
+    "query_id": "6054371#0",
+    "split": "validation"
+  },
+  {
+    "query": "云南省的简称是什么？",
+    "query_id": "524151#0",
+    "split": "validation"
+  },
+  {
+    "query": "成龙获得过哪些国际大奖？",
+    "query_id": "984058#0",
+    "split": "validation"
+  },
+  {
+    "query": "菲律宾有哪些民族？",
+    "query_id": "5224308#0",
+    "split": "validation"
+  },
+  {
+    "query": "香港首府在哪里？",
+    "query_id": "7109138#0",
+    "split": "validation"
+  },
+  {
+    "query": "哪些著名大学位于伦敦？",
+    "query_id": "4040#0",
+    "split": "validation"
+  },
+  {
+    "query": "中华人民共和国有哪些省份？",
+    "query_id": "1646009#0",
+    "split": "validation"
+  },
+  {
+    "query": "台湾有多少家连锁商店？",
+    "query_id": "3603418#0",
+    "split": "validation"
+  },
+  {
+    "query": "中国教育部哪一年成立？",
+    "query_id": "743006#0",
+    "split": "validation"
+  },
+  {
+    "query": "2022年大运会在哪里举办？",
+    "query_id": "6644624#0",
+    "split": "validation"
+  },
+  {
+    "query": "美国百老汇剧院在哪里？",
+    "query_id": "1617170#0",
+    "split": "validation"
+  },
+  {
+    "query": "哪些日本作家获得过诺贝尔文学奖？",
+    "query_id": "3183390#0",
+    "split": "validation"
+  },
+  {
+    "query": "有哪些数据库管理软件？",
+    "query_id": "514240#0",
+    "split": "validation"
+  },
+  {
+    "query": "黎明出演过哪些电影？",
+    "query_id": "6388920#0",
+    "split": "validation"
+  },
+  {
+    "query": "西班牙共产党领导人是谁？",
+    "query_id": "4653095#0",
+    "split": "validation"
+  },
+  {
+    "query": "加拿大有多少省？",
+    "query_id": "1040986#0",
+    "split": "validation"
+  },
+  {
+    "query": "英国有哪些政党？",
+    "query_id": "3379484#0",
+    "split": "validation"
+  },
+  {
+    "query": "南京大学排名多少？",
+    "query_id": "5481200#0",
+    "split": "validation"
+  },
+  {
+    "query": "细胞有哪些种类？",
+    "query_id": "3357669#0",
+    "split": "validation"
+  },
+  {
+    "query": "苏格兰皇室成员有哪些？",
+    "query_id": "3968770#0",
+    "split": "validation"
+  },
+  {
+    "query": "珠江三角洲有哪些城市？",
+    "query_id": "289464#0",
+    "split": "validation"
+  },
+  {
+    "query": "“机关算尽太聪明”下一句是什么?",
+    "query_id": "363413#0",
+    "split": "validation"
+  },
+  {
+    "query": "核裂变有哪些反应？",
+    "query_id": "5788022#0",
+    "split": "validation"
+  },
+  {
+    "query": "TVB有哪些知名节目？",
+    "query_id": "6064552#0",
+    "split": "validation"
+  },
+  {
+    "query": "菲律宾的国旗有几种颜色？",
+    "query_id": "3127#0",
+    "split": "validation"
+  },
+  {
+    "query": "环境容量有哪些作用？",
+    "query_id": "26515#0",
+    "split": "validation"
+  },
+  {
+    "query": "洪都拉斯有哪些气候特征？",
+    "query_id": "4736513#0",
+    "split": "validation"
+  },
+  {
+    "query": "乌克兰信仰什么宗教？",
+    "query_id": "5205914#0",
+    "split": "validation"
+  },
+  {
+    "query": "粤菜有哪些经典菜品？",
+    "query_id": "71354#0",
+    "split": "validation"
+  },
+  {
+    "query": "通用汽车有哪些品牌？",
+    "query_id": "1406694#0",
+    "split": "validation"
+  },
+  {
+    "query": "哪些比赛项目有团体赛？",
+    "query_id": "2975228#0",
+    "split": "validation"
+  },
+  {
+    "query": "淮海战役发生在哪一年？",
+    "query_id": "5034826#0",
+    "split": "validation"
+  },
+  {
+    "query": "香港哪一年回归？",
+    "query_id": "72253#0",
+    "split": "validation"
+  },
+  {
+    "query": "美国的国庆日是什么时候？",
+    "query_id": "758243#0",
+    "split": "validation"
+  },
+  {
+    "query": "计算机有哪些硬盘设备？",
+    "query_id": "5671523#0",
+    "split": "validation"
+  },
+  {
+    "query": "火遍世界的西班牙歌曲有哪些？",
+    "query_id": "5091392#0",
+    "split": "validation"
+  },
+  {
+    "query": "谬误有哪些分类？",
+    "query_id": "7317256#0",
+    "split": "validation"
+  },
+  {
+    "query": "现任墨西哥总统是谁？",
+    "query_id": "202842#0",
+    "split": "validation"
+  },
+  {
+    "query": "法国有哪些奢侈品品牌？",
+    "query_id": "3110729#0",
+    "split": "validation"
+  },
+  {
+    "query": "巴勒斯坦的首都是什么？",
+    "query_id": "7616139#0",
+    "split": "validation"
+  },
+  {
+    "query": "牛樟芝有哪些特征？",
+    "query_id": "1290957#0",
+    "split": "validation"
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "bootstrap": {
+    "confidence": 0.95,
+    "resamples": 10000,
+    "seed": 20261215
+  },
+  "created_at_utc": "2026-12-16T15:29:10.774234+00:00",
+  "git_commit": "13baa25ed7656cc35261308dd001320dea1c02fc",
+  "git_dirty": true,
+  "git_status": [
+    " M core/keyword_index.py",
+    "?? benchmarks/external/miracl_zh/analyze_existing_run.py",
+    "?? benchmarks/external/miracl_zh/diagnose_index_stability.py",
+    "?? benchmarks/external/miracl_zh/run_external_benchmark.py",
+    "?? benchmarks/external/miracl_zh/test_p104_hardening.py",
+    "?? docs/V1.2_EXTERNAL_BENCHMARK.md",
+    "?? tests/test_analyze_existing_run.py",
+    "?? tests/test_p104_bm25_pagination.py",
+    "?? tests/test_p104_formal_runtime_path.py",
+    "?? tests/test_p1_external_benchmark.py"
+  ],
+  "input_sha256": {
+    "index-selection.json": "567841200415cfb494221cae4ce2d155c0e1eac886b706d93a3b39be27babc5b",
+    "metrics.json": "8b4163623e0088d9dcc2a7cce4f92ea12773cb546dac68dcc89b622ad80dcaaa",
+    "model-lock.json": "3d3e1a485d649ed4b3b9e581ed5322398874ad180d32b5e8db39e56c1c4c2eb9",
+    "per_case_results.jsonl": "82e02a8c130313b7515e89532009cee6f5a268aab0d3490c92e172356d418156",
+    "pilot-queries.json": "38bd219a411b2e18096794335c1dd8eed601eca1516eff1b0b0ec68a5943f23e",
+    "qrels.json": "c0767f06a981a88a3eee32117a4e1e2ecb2249f395d76fd4ae4345c44cc2d58b",
+    "queries.json": "8b8e9af587b39f206cf3d5d2efe2b03add7607b51f4a1df39aec75d213225aac",
+    "run-manifest.json": "6c07c6d5b23e80d2de10cdb8313cf815ee2801a36b35410766a4e4c3246f4bb8"
+  },
+  "output_files": [
+    "summary.json",
+    "per_query_metrics.csv",
+    "win_tie_loss.csv",
+    "representative_examples.md",
+    "routing_branch_counts.json",
+    "latency_analysis.json",
+    "report.md",
+    "analysis_manifest.json"
+  ],
+  "query_count": 240,
+  "record_count": 1200,
+  "run_id": "miracl-zh-v1.2-240x5-frozen-a-p104r2-20261216-01",
+  "script_version": "1.0.0",
+  "status": "COMPLETE"
+}

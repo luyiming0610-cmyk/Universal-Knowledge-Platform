@@ -1,0 +1,91 @@
+{
+  "completed_at_utc": "2026-12-16T14:51:36.781453+00:00",
+  "created_at_utc": "2026-12-16T06:03:06.879632+00:00",
+  "failures": 0,
+  "frozen_snapshot_dir": "<local-path-redacted>/index-a-2026-12-16",
+  "index_selection_sha256": "567841200415cfb494221cae4ce2d155c0e1eac886b706d93a3b39be27babc5b",
+  "model_lock_sha256": "3d3e1a485d649ed4b3b9e581ed5322398874ad180d32b5e8db39e56c1c4c2eb9",
+  "p104_evidence": {
+    "index-a-repeatability.json": {
+      "path": "<local-path-redacted>/index-a-repeatability.json",
+      "sha256": "bdc3f61b123de496f4058cb8dcbb948e8c333a1ce50a81dbf945201ef245da8a"
+    },
+    "p104-bm25-pagination-followup.json": {
+      "path": "<local-path-redacted>/p104-bm25-pagination-followup.json",
+      "sha256": "638f7f7ee36f296f3214ce7b2fce28889202b9767b4da9a003dbe5100cd654c4"
+    },
+    "p104-final-acceptance-r2.json": {
+      "path": "<local-path-redacted>/p104-final-acceptance-r2.json",
+      "sha256": "39bb3bde12cbb246448e4759199f25459b5537679e9d1a798dc6a944f4aa1499"
+    },
+    "p104-five-strategy-regression.json": {
+      "path": "<local-path-redacted>/p104-five-strategy-regression.json",
+      "sha256": "41836bd56525715287678e8105c629d1f1f46b6c97488db73a12928f8675d369"
+    }
+  },
+  "p104_evidence_sha256": {
+    "index-a-repeatability.json": "bdc3f61b123de496f4058cb8dcbb948e8c333a1ce50a81dbf945201ef245da8a",
+    "p104-bm25-pagination-followup.json": "638f7f7ee36f296f3214ce7b2fce28889202b9767b4da9a003dbe5100cd654c4",
+    "p104-final-acceptance-r2.json": "39bb3bde12cbb246448e4759199f25459b5537679e9d1a798dc6a944f4aa1499",
+    "p104-five-strategy-regression.json": "41836bd56525715287678e8105c629d1f1f46b6c97488db73a12928f8675d369"
+  },
+  "passage_export_sha256": "d1f7cda39901287905defc9726898ee69d43b38ae985c637a873f4218ac6e902",
+  "pilot_queries_sha256": "38bd219a411b2e18096794335c1dd8eed601eca1516eff1b0b0ec68a5943f23e",
+  "pool_docids_sha256": "d8b78745f4030dcea0a7f4eb4e81801b3af54f83cdbec554ef2622a91d166a3e",
+  "post_run_protection": {
+    "runtime_chroma_sqlite_sha256_checked": false,
+    "runtime_locked_files_after": {
+      "INDEX_READY.json": {
+        "bytes": 707,
+        "sha256": "735151a584776c32ee02cf66ffd8340fdbd17078c55c21c65d6058596de96290"
+      },
+      "knowledge_bases/_rules/miracl_zh_v12.json": {
+        "bytes": 312,
+        "sha256": "bcb348cad6e5d07aea58fbbdc95190bebd601a8ed5ae8de5aa782a184a3e5b4f"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/data_level0.bin": {
+        "bytes": 97906688,
+        "sha256": "8a305fa56f412ce7cb444ef1052a3c85e23ebd29c4b38a1da0ae3360ac74614d"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/header.bin": {
+        "bytes": 100,
+        "sha256": "2d8aa271ca169498a9185188ba721d5af131170b20d0acf54e4d0a2c9f8ba697"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/index_metadata.pickle": {
+        "bytes": 2032386,
+        "sha256": "eed4be7948dfa7c39289595c4a77263958ec99c387fb66005c082a6b577b9862"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/length.bin": {
+        "bytes": 217088,
+        "sha256": "751cc98cb7eb4ff9a6298198f0e914b4501d900b681aca654eaa47b592000bcf"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/link_lists.bin": {
+        "bytes": 454688,
+        "sha256": "b84c61dca0cabc225cb3922781de4d37d42ee0bc7cb3e1e81a839e0a92522193"
+      }
+    },
+    "runtime_sqlite_integrity_check_after": [
+      "ok"
+    ],
+    "snapshot_tree_sha256_after": "282c5781ae26f429b22a6ac6b691e93a37af322b42bb47798cf01b6972669af3",
+    "source_tree_sha256_after": "282c5781ae26f429b22a6ac6b691e93a37af322b42bb47798cf01b6972669af3"
+  },
+  "provenance_fingerprint": "ba404d9fc367ff691cef69a22e837168bb5fc168f95cc2affa1fe22bdf757c6b",
+  "qrels_json_sha256": "c0767f06a981a88a3eee32117a4e1e2ecb2249f395d76fd4ae4345c44cc2d58b",
+  "qrels_subset_sha256": "47763af2b3ed02efff66dc540063b97a05a318275247cc2fff694e62908973b6",
+  "queries_sha256": "8b8e9af587b39f206cf3d5d2efe2b03add7607b51f4a1df39aec75d213225aac",
+  "query_ids_sha256": "1f6a275e10fdb51aa5f43b503c33f5e460f03fd23807f2517a91c2c15b90c4bf",
+  "records": 1200,
+  "result_journal_policy": "append-only; latest record per query/mode wins; unexpected pairs are rejected",
+  "results_file": "<local-path-redacted>/per_case_results.jsonl",
+  "resume_count": 0,
+  "run_dir": "<local-path-redacted>/miracl-zh-v1.2-240x5-frozen-a-p104r2-20261216-01",
+  "run_id": "miracl-zh-v1.2-240x5-frozen-a-p104r2-20261216-01",
+  "runtime_data_dir": "<local-path-redacted>/formal-runtime-data-p104-r2",
+  "schema_version": 1,
+  "snapshot_tree_sha256": "282c5781ae26f429b22a6ac6b691e93a37af322b42bb47798cf01b6972669af3",
+  "source_index_dir": "<local-path-redacted>/index-a",
+  "source_tree_sha256": "282c5781ae26f429b22a6ac6b691e93a37af322b42bb47798cf01b6972669af3",
+  "status": "COMPLETE",
+  "updated_at_utc": "2026-12-16T14:51:36.794900+00:00"
+}

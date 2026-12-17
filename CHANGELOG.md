@@ -1,6 +1,14 @@
 # Changelog
 
-## 1.1.0 — release candidate
+## 1.2.0
+
+- Paginated BM25 corpus loading with SQLite variable-limit fallback, integrity checks and loading diagnostics.
+- Immutable MIRACL-zh source revisions, fixed 55,129-passage closed pool, 240 queries across five modes; 1,200 successful retrieval records.
+- Frozen Index A acceptance, isolated physical runtime copy, provenance-aware resume and explicit formal-run approval gate.
+- Public ranking archive, offline metric/bootstrap verification, diagnostic analysis and three data-driven figures.
+- The 393-query full-corpus BM25 anchor remains outstanding. No claim-level verification, new generation accuracy result or BM25 performance improvement is asserted by this release.
+
+## 1.1.0
 
 - Default-deny API policies, bounded request bodies, explicit knowledge-base and service-token access.
 - Real graph cycle rejection, deterministic duplicate-safe RRF, batched Wiki evidence lookup.

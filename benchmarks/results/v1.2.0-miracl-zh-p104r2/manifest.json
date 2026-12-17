@@ -1,0 +1,305 @@
+{
+  "artifact_sha256": {
+    "index-selection.json": "567841200415cfb494221cae4ce2d155c0e1eac886b706d93a3b39be27babc5b",
+    "metrics.json": "8b4163623e0088d9dcc2a7cce4f92ea12773cb546dac68dcc89b622ad80dcaaa",
+    "model-lock.json": "3d3e1a485d649ed4b3b9e581ed5322398874ad180d32b5e8db39e56c1c4c2eb9",
+    "per_case_results.jsonl": "82e02a8c130313b7515e89532009cee6f5a268aab0d3490c92e172356d418156",
+    "run-manifest.json": "6c07c6d5b23e80d2de10cdb8313cf815ee2801a36b35410766a4e4c3246f4bb8"
+  },
+  "bootstrap": {
+    "confidence": 0.95,
+    "method": "paired query-level bootstrap",
+    "resamples": 10000,
+    "seed": 20261215
+  },
+  "chunking": {
+    "chunk_overlap": null,
+    "chunk_size": null,
+    "unit": "one MIRACL passage per Chroma document"
+  },
+  "completed_at_utc": "2026-12-16T14:51:36.840813+00:00",
+  "corpus_rows": 4934368,
+  "dataset": "MIRACL v1.0 zh",
+  "dataset_revisions": {
+    "miracl/miracl": "5be20db9509754dadad47689368639fcec739c00",
+    "miracl/miracl-corpus": "d921ec7e349ce0d28daf30b2da9da5ee698bef0d"
+  },
+  "failures": 0,
+  "frozen_index": {
+    "embedding_snapshot": "<local-path-redacted>/e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+    "formal_experiment_gate": "HUMAN_APPROVAL_REQUIRED",
+    "frozen_snapshot": "<local-path-redacted>/index-a-2026-12-16",
+    "hnsw_metadata": {
+      "hnsw:M": 32,
+      "hnsw:construction_ef": 400,
+      "hnsw:search_ef": 400,
+      "hnsw:space": "cosine"
+    },
+    "indexed_count": 55129,
+    "p104_evidence_sha256": {
+      "index-a-repeatability.json": "bdc3f61b123de496f4058cb8dcbb948e8c333a1ce50a81dbf945201ef245da8a",
+      "p104-bm25-pagination-followup.json": "638f7f7ee36f296f3214ce7b2fce28889202b9767b4da9a003dbe5100cd654c4",
+      "p104-final-acceptance-r2.json": "39bb3bde12cbb246448e4759199f25459b5537679e9d1a798dc6a944f4aa1499",
+      "p104-five-strategy-regression.json": "41836bd56525715287678e8105c629d1f1f46b6c97488db73a12928f8675d369"
+    },
+    "pool_docids_sha256": "d8b78745f4030dcea0a7f4eb4e81801b3af54f83cdbec554ef2622a91d166a3e",
+    "reason": "P104-R2 acceptance and five-strategy regression artifacts passed; source and snapshot full-tree SHA-256 verified; runtime HNSW files and rules verified without hashing runtime chroma.sqlite3.",
+    "runtime_chroma_sqlite_sha256_checked": false,
+    "runtime_data_dir": "<local-path-redacted>/formal-runtime-data-p104-r2",
+    "runtime_locked_files": {
+      "INDEX_READY.json": {
+        "bytes": 707,
+        "sha256": "735151a584776c32ee02cf66ffd8340fdbd17078c55c21c65d6058596de96290"
+      },
+      "knowledge_bases/_rules/miracl_zh_v12.json": {
+        "bytes": 312,
+        "sha256": "bcb348cad6e5d07aea58fbbdc95190bebd601a8ed5ae8de5aa782a184a3e5b4f"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/data_level0.bin": {
+        "bytes": 97906688,
+        "sha256": "8a305fa56f412ce7cb444ef1052a3c85e23ebd29c4b38a1da0ae3360ac74614d"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/header.bin": {
+        "bytes": 100,
+        "sha256": "2d8aa271ca169498a9185188ba721d5af131170b20d0acf54e4d0a2c9f8ba697"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/index_metadata.pickle": {
+        "bytes": 2032386,
+        "sha256": "eed4be7948dfa7c39289595c4a77263958ec99c387fb66005c082a6b577b9862"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/length.bin": {
+        "bytes": 217088,
+        "sha256": "751cc98cb7eb4ff9a6298198f0e914b4501d900b681aca654eaa47b592000bcf"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/link_lists.bin": {
+        "bytes": 454688,
+        "sha256": "b84c61dca0cabc225cb3922781de4d37d42ee0bc7cb3e1e81a839e0a92522193"
+      }
+    },
+    "runtime_sqlite_integrity_check": [
+      "ok"
+    ],
+    "selected_index": "<local-path-redacted>/index-a",
+    "snapshot_files": {
+      "INDEX_READY.json": {
+        "bytes": 707,
+        "sha256": "735151a584776c32ee02cf66ffd8340fdbd17078c55c21c65d6058596de96290"
+      },
+      "knowledge_bases/_rules/miracl_zh_v12.json": {
+        "bytes": 312,
+        "sha256": "bcb348cad6e5d07aea58fbbdc95190bebd601a8ed5ae8de5aa782a184a3e5b4f"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/data_level0.bin": {
+        "bytes": 97906688,
+        "sha256": "8a305fa56f412ce7cb444ef1052a3c85e23ebd29c4b38a1da0ae3360ac74614d"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/header.bin": {
+        "bytes": 100,
+        "sha256": "2d8aa271ca169498a9185188ba721d5af131170b20d0acf54e4d0a2c9f8ba697"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/index_metadata.pickle": {
+        "bytes": 2032386,
+        "sha256": "eed4be7948dfa7c39289595c4a77263958ec99c387fb66005c082a6b577b9862"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/length.bin": {
+        "bytes": 217088,
+        "sha256": "751cc98cb7eb4ff9a6298198f0e914b4501d900b681aca654eaa47b592000bcf"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/link_lists.bin": {
+        "bytes": 454688,
+        "sha256": "b84c61dca0cabc225cb3922781de4d37d42ee0bc7cb3e1e81a839e0a92522193"
+      },
+      "vector_db/chroma.sqlite3": {
+        "bytes": 197537792,
+        "sha256": "8eb5ab9f19a6d58eee55e7d34609d9b1de22a119306b7f26336a3a5eebbd9f69"
+      }
+    },
+    "snapshot_tree_sha256_before": "282c5781ae26f429b22a6ac6b691e93a37af322b42bb47798cf01b6972669af3",
+    "source_files": {
+      "INDEX_READY.json": {
+        "bytes": 707,
+        "sha256": "735151a584776c32ee02cf66ffd8340fdbd17078c55c21c65d6058596de96290"
+      },
+      "knowledge_bases/_rules/miracl_zh_v12.json": {
+        "bytes": 312,
+        "sha256": "bcb348cad6e5d07aea58fbbdc95190bebd601a8ed5ae8de5aa782a184a3e5b4f"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/data_level0.bin": {
+        "bytes": 97906688,
+        "sha256": "8a305fa56f412ce7cb444ef1052a3c85e23ebd29c4b38a1da0ae3360ac74614d"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/header.bin": {
+        "bytes": 100,
+        "sha256": "2d8aa271ca169498a9185188ba721d5af131170b20d0acf54e4d0a2c9f8ba697"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/index_metadata.pickle": {
+        "bytes": 2032386,
+        "sha256": "eed4be7948dfa7c39289595c4a77263958ec99c387fb66005c082a6b577b9862"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/length.bin": {
+        "bytes": 217088,
+        "sha256": "751cc98cb7eb4ff9a6298198f0e914b4501d900b681aca654eaa47b592000bcf"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/link_lists.bin": {
+        "bytes": 454688,
+        "sha256": "b84c61dca0cabc225cb3922781de4d37d42ee0bc7cb3e1e81a839e0a92522193"
+      },
+      "vector_db/chroma.sqlite3": {
+        "bytes": 197537792,
+        "sha256": "8eb5ab9f19a6d58eee55e7d34609d9b1de22a119306b7f26336a3a5eebbd9f69"
+      }
+    },
+    "source_tree_sha256_before": "282c5781ae26f429b22a6ac6b691e93a37af322b42bb47798cf01b6972669af3",
+    "status": "PASS"
+  },
+  "frozen_index_post_run": {
+    "runtime_chroma_sqlite_sha256_checked": false,
+    "runtime_locked_files_after": {
+      "INDEX_READY.json": {
+        "bytes": 707,
+        "sha256": "735151a584776c32ee02cf66ffd8340fdbd17078c55c21c65d6058596de96290"
+      },
+      "knowledge_bases/_rules/miracl_zh_v12.json": {
+        "bytes": 312,
+        "sha256": "bcb348cad6e5d07aea58fbbdc95190bebd601a8ed5ae8de5aa782a184a3e5b4f"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/data_level0.bin": {
+        "bytes": 97906688,
+        "sha256": "8a305fa56f412ce7cb444ef1052a3c85e23ebd29c4b38a1da0ae3360ac74614d"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/header.bin": {
+        "bytes": 100,
+        "sha256": "2d8aa271ca169498a9185188ba721d5af131170b20d0acf54e4d0a2c9f8ba697"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/index_metadata.pickle": {
+        "bytes": 2032386,
+        "sha256": "eed4be7948dfa7c39289595c4a77263958ec99c387fb66005c082a6b577b9862"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/length.bin": {
+        "bytes": 217088,
+        "sha256": "751cc98cb7eb4ff9a6298198f0e914b4501d900b681aca654eaa47b592000bcf"
+      },
+      "vector_db/4438d316-b198-4b27-a33a-2c6f4e35572a/link_lists.bin": {
+        "bytes": 454688,
+        "sha256": "b84c61dca0cabc225cb3922781de4d37d42ee0bc7cb3e1e81a839e0a92522193"
+      }
+    },
+    "runtime_sqlite_integrity_check_after": [
+      "ok"
+    ],
+    "snapshot_tree_sha256_after": "282c5781ae26f429b22a6ac6b691e93a37af322b42bb47798cf01b6972669af3",
+    "source_tree_sha256_after": "282c5781ae26f429b22a6ac6b691e93a37af322b42bb47798cf01b6972669af3"
+  },
+  "full_corpus_bm25_anchor": {
+    "note": "Pyserini is not part of the locked Windows runtime. These values are not measurements from this run and are not compared with closed-pool metrics.",
+    "paper_reference": {
+      "Recall@100": 0.56,
+      "nDCG@10": 0.18
+    },
+    "status": "paper_reference_only_not_reproduced"
+  },
+  "git_commit": "13baa25ed7656cc35261308dd001320dea1c02fc",
+  "hardware": {
+    "benchmark_process_rss_bytes": null,
+    "cpu_count": 16,
+    "physical_memory_bytes": null,
+    "platform": "Windows-10-10.0.19045-SP0",
+    "processor": "AMD64 Family 23 Model 96 Stepping 1, AuthenticAMD"
+  },
+  "index": {
+    "backend": "ChromaDB HNSW",
+    "build_process_rss_bytes": null,
+    "build_seconds": 1150.995,
+    "determinism": {
+      "index_b": "diagnostics_only",
+      "snapshot_tree_sha256": "282c5781ae26f429b22a6ac6b691e93a37af322b42bb47798cf01b6972669af3",
+      "source_tree_sha256": "282c5781ae26f429b22a6ac6b691e93a37af322b42bb47798cf01b6972669af3",
+      "status": "PASS",
+      "type": "frozen_index_a_precheck"
+    },
+    "index_bytes": 298148742,
+    "metadata": {
+      "hnsw:M": 32,
+      "hnsw:construction_ef": 400,
+      "hnsw:search_ef": 400,
+      "hnsw:space": "cosine"
+    }
+  },
+  "latency_protocol": {
+    "cache_state": "warm after one mode-specific warm-up query",
+    "concurrency": 1,
+    "device": "cpu",
+    "measurement": "per-query production retrieve() call only",
+    "processes": 1,
+    "warmup_ms": {
+      "bm25": 70081.273,
+      "hybrid_rerank": 39259.592,
+      "hybrid_rrf": 31419.76,
+      "query_aware_rule_routing": 35571.854,
+      "vector": 39732.599
+    }
+  },
+  "llm_calls": 0,
+  "p104_evidence_sha256": {
+    "index-a-repeatability.json": "bdc3f61b123de496f4058cb8dcbb948e8c333a1ce50a81dbf945201ef245da8a",
+    "p104-bm25-pagination-followup.json": "638f7f7ee36f296f3214ce7b2fce28889202b9767b4da9a003dbe5100cd654c4",
+    "p104-final-acceptance-r2.json": "39bb3bde12cbb246448e4759199f25459b5537679e9d1a798dc6a944f4aa1499",
+    "p104-five-strategy-regression.json": "41836bd56525715287678e8105c629d1f1f46b6c97488db73a12928f8675d369"
+  },
+  "passage_export_sha256": "d1f7cda39901287905defc9726898ee69d43b38ae985c637a873f4218ac6e902",
+  "pool_count": 55129,
+  "pool_docids_sha256": "d8b78745f4030dcea0a7f4eb4e81801b3af54f83cdbec554ef2622a91d166a3e",
+  "qrels_rows": 2398,
+  "qrels_subset_sha256": "47763af2b3ed02efff66dc540063b97a05a318275247cc2fff694e62908973b6",
+  "query_count": 240,
+  "query_ids_sha256": "1f6a275e10fdb51aa5f43b503c33f5e460f03fd23807f2517a91c2c15b90c4bf",
+  "ranking_depth": 100,
+  "records": 1200,
+  "retrieval_implementation": "core.retriever.retrieve",
+  "retrieval_modes": {
+    "bm25": {
+      "mode": "keyword",
+      "rerank": false
+    },
+    "hybrid_rerank": {
+      "mode": "hybrid",
+      "rerank": true
+    },
+    "hybrid_rrf": {
+      "mode": "hybrid",
+      "rerank": false
+    },
+    "query_aware_rule_routing": {
+      "mode": "adaptive",
+      "rerank": false
+    },
+    "vector": {
+      "mode": "vector",
+      "rerank": false
+    }
+  },
+  "run_id": "miracl-zh-v1.2-240x5-frozen-a-p104r2-20261216-01",
+  "run_manifest": "<local-path-redacted>/run-manifest.json",
+  "runtime": {
+    "packages": {
+      "chromadb": "1.5.9",
+      "huggingface-hub": "2.6.0",
+      "jieba": "0.42.1",
+      "langchain-chroma": "1.2.0",
+      "pyserini": null,
+      "rank-bm25": "0.2.2",
+      "sentence-transformers": "6.3.0",
+      "torch": "2.15.0+cpu"
+    },
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]"
+  },
+  "schema_version": 2,
+  "scope": "MIRACL-zh 240-query closed-pool subset; not an official MIRACL leaderboard result or full 4,934,368-passage retrieval result",
+  "source_lock_sha256": "d6d21288893d55aa07accaec2e7bac77596406795c35b3d50869a7815b560d03",
+  "split_counts": {
+    "development": 120,
+    "holdout": 60,
+    "validation": 60
+  },
+  "started_at_utc": "2026-12-16T06:03:06.879632+00:00"
+}
