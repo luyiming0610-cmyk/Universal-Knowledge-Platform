@@ -1,0 +1,178 @@
+{
+  "archived_code_checkpoint": "196f20c184f60411415c23d7e8a637cab779557f",
+  "files": {
+    "README.md": {
+      "original_bytes": null,
+      "original_sha256": null,
+      "published_bytes": 4047,
+      "published_sha256": "c96b16ae8b3fa9eab2aceebd1b7549d3e21e8b8c03ebad5ac3c9b339ffb2deb2",
+      "redacted_json_fields": []
+    },
+    "failed_cases.json": {
+      "original_bytes": 3,
+      "original_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "published_bytes": 3,
+      "published_sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "redacted_json_fields": []
+    },
+    "index-selection.json": {
+      "original_bytes": 5770,
+      "original_sha256": "567841200415cfb494221cae4ce2d155c0e1eac886b706d93a3b39be27babc5b",
+      "published_bytes": 5610,
+      "published_sha256": "ad36a4c454910dbe35c31d41bb8ba3e02ea037e3b54be0e98ab41e8347455361",
+      "redacted_json_fields": [
+        "/embedding_snapshot",
+        "/frozen_snapshot",
+        "/runtime_data_dir",
+        "/selected_index"
+      ]
+    },
+    "manifest.json": {
+      "original_bytes": 12779,
+      "original_sha256": "0481b3d48c02c797d36f904eaba721cc30e60822b033cc608a5ee2e3a7e4e25e",
+      "published_bytes": 12560,
+      "published_sha256": "c52137b211320d921bb1b0f7126387aeda6906a06c3595887bc1c0898340a1db",
+      "redacted_json_fields": [
+        "/frozen_index/embedding_snapshot",
+        "/frozen_index/frozen_snapshot",
+        "/frozen_index/runtime_data_dir",
+        "/frozen_index/selected_index",
+        "/run_manifest"
+      ]
+    },
+    "metrics.json": {
+      "original_bytes": 49366,
+      "original_sha256": "8b4163623e0088d9dcc2a7cce4f92ea12773cb546dac68dcc89b622ad80dcaaa",
+      "published_bytes": 49366,
+      "published_sha256": "8b4163623e0088d9dcc2a7cce4f92ea12773cb546dac68dcc89b622ad80dcaaa",
+      "redacted_json_fields": []
+    },
+    "model-lock.json": {
+      "original_bytes": 9610,
+      "original_sha256": "3d3e1a485d649ed4b3b9e581ed5322398874ad180d32b5e8db39e56c1c4c2eb9",
+      "published_bytes": 9610,
+      "published_sha256": "3d3e1a485d649ed4b3b9e581ed5322398874ad180d32b5e8db39e56c1c4c2eb9",
+      "redacted_json_fields": []
+    },
+    "offline-analysis/analysis_manifest.json": {
+      "original_bytes": 1982,
+      "original_sha256": "281db78de3e2e6587a730cae9eb17ec941d8832142a69fc379d59c0552bf63e3",
+      "published_bytes": 1982,
+      "published_sha256": "281db78de3e2e6587a730cae9eb17ec941d8832142a69fc379d59c0552bf63e3",
+      "redacted_json_fields": []
+    },
+    "offline-analysis/latency_analysis.json": {
+      "original_bytes": 3270,
+      "original_sha256": "764d10aa3afaaeaa74af56b869017375ef1e8df9b678420c8b4f0a76cefd537a",
+      "published_bytes": 3270,
+      "published_sha256": "764d10aa3afaaeaa74af56b869017375ef1e8df9b678420c8b4f0a76cefd537a",
+      "redacted_json_fields": []
+    },
+    "offline-analysis/per_query_metrics.csv": {
+      "original_bytes": 157446,
+      "original_sha256": "b75d67a19c1507c3cdb72bbe833a5294365cca7e323d0d80acad8d1b00362986",
+      "published_bytes": 157446,
+      "published_sha256": "b75d67a19c1507c3cdb72bbe833a5294365cca7e323d0d80acad8d1b00362986",
+      "redacted_json_fields": []
+    },
+    "offline-analysis/report.md": {
+      "original_bytes": 2713,
+      "original_sha256": "746f77f16283e9a2f6e65d32d4e7795931722acbb014a1425c19d1cbdea4a3f8",
+      "published_bytes": 2713,
+      "published_sha256": "746f77f16283e9a2f6e65d32d4e7795931722acbb014a1425c19d1cbdea4a3f8",
+      "redacted_json_fields": []
+    },
+    "offline-analysis/representative_examples.md": {
+      "original_bytes": 4586,
+      "original_sha256": "e01b030ee52cfeb5c40446cc0a7dd0c94b8f23f1801ed19d17b93c48cc4899a3",
+      "published_bytes": 4586,
+      "published_sha256": "e01b030ee52cfeb5c40446cc0a7dd0c94b8f23f1801ed19d17b93c48cc4899a3",
+      "redacted_json_fields": []
+    },
+    "offline-analysis/routing_branch_counts.json": {
+      "original_bytes": 405,
+      "original_sha256": "7df5acfb1a15bb96e4e67f3ab2b65d807536b277af1b5e82c7c6a6ca98b7576c",
+      "published_bytes": 405,
+      "published_sha256": "7df5acfb1a15bb96e4e67f3ab2b65d807536b277af1b5e82c7c6a6ca98b7576c",
+      "redacted_json_fields": []
+    },
+    "offline-analysis/summary.json": {
+      "original_bytes": 40654,
+      "original_sha256": "0efd6339cd474a22fd54e5489e0e1d7595f9aedd35f291cb2cc2e5376f30a191",
+      "published_bytes": 40654,
+      "published_sha256": "0efd6339cd474a22fd54e5489e0e1d7595f9aedd35f291cb2cc2e5376f30a191",
+      "redacted_json_fields": []
+    },
+    "offline-analysis/win_tie_loss.csv": {
+      "original_bytes": 5689,
+      "original_sha256": "bd4fa14558166c46dc4967a79696559e62c14869988bc8a8a33565e30c47f129",
+      "published_bytes": 5689,
+      "published_sha256": "bd4fa14558166c46dc4967a79696559e62c14869988bc8a8a33565e30c47f129",
+      "redacted_json_fields": []
+    },
+    "per_case_results.jsonl": {
+      "original_bytes": 1848387,
+      "original_sha256": "82e02a8c130313b7515e89532009cee6f5a268aab0d3490c92e172356d418156",
+      "published_bytes": 1848387,
+      "published_sha256": "82e02a8c130313b7515e89532009cee6f5a268aab0d3490c92e172356d418156",
+      "redacted_json_fields": []
+    },
+    "pilot-queries.json": {
+      "original_bytes": 1162,
+      "original_sha256": "38bd219a411b2e18096794335c1dd8eed601eca1516eff1b0b0ec68a5943f23e",
+      "published_bytes": 1162,
+      "published_sha256": "38bd219a411b2e18096794335c1dd8eed601eca1516eff1b0b0ec68a5943f23e",
+      "redacted_json_fields": []
+    },
+    "qrels.json": {
+      "original_bytes": 51345,
+      "original_sha256": "c0767f06a981a88a3eee32117a4e1e2ecb2249f395d76fd4ae4345c44cc2d58b",
+      "published_bytes": 51345,
+      "published_sha256": "c0767f06a981a88a3eee32117a4e1e2ecb2249f395d76fd4ae4345c44cc2d58b",
+      "redacted_json_fields": []
+    },
+    "queries.json": {
+      "original_bytes": 26890,
+      "original_sha256": "8b8e9af587b39f206cf3d5d2efe2b03add7607b51f4a1df39aec75d213225aac",
+      "published_bytes": 26890,
+      "published_sha256": "8b8e9af587b39f206cf3d5d2efe2b03add7607b51f4a1df39aec75d213225aac",
+      "redacted_json_fields": []
+    },
+    "report.md": {
+      "original_bytes": 4194,
+      "original_sha256": "b9d564e1767317e43153f17bc97e3cfe46f8eb1c400f262dc78c8f2e644a00f7",
+      "published_bytes": 4194,
+      "published_sha256": "b9d564e1767317e43153f17bc97e3cfe46f8eb1c400f262dc78c8f2e644a00f7",
+      "redacted_json_fields": []
+    },
+    "run-manifest.json": {
+      "original_bytes": 5053,
+      "original_sha256": "6c07c6d5b23e80d2de10cdb8313cf815ee2801a36b35410766a4e4c3246f4bb8",
+      "published_bytes": 4866,
+      "published_sha256": "a836c6df6632e38bd32ddcb7e11cbd34d75baa562e23368b7534f5d355132d7a",
+      "redacted_json_fields": [
+        "/frozen_snapshot_dir",
+        "/p104_evidence/index-a-repeatability.json/path",
+        "/p104_evidence/p104-bm25-pagination-followup.json/path",
+        "/p104_evidence/p104-final-acceptance-r2.json/path",
+        "/p104_evidence/p104-five-strategy-regression.json/path",
+        "/results_file",
+        "/run_dir",
+        "/runtime_data_dir",
+        "/source_index_dir"
+      ]
+    },
+    "worker-meta.json": {
+      "original_bytes": 484,
+      "original_sha256": "b0652c98f5fb98cdc43637ed63389ba8dc03f4cae569df7caa0534fc34081d6a",
+      "published_bytes": 484,
+      "published_sha256": "b0652c98f5fb98cdc43637ed63389ba8dc03f4cae569df7caa0534fc34081d6a",
+      "redacted_json_fields": []
+    }
+  },
+  "historical_base_commit": "13baa25ed7656cc35261308dd001320dea1c02fc",
+  "historical_worktree_dirty": true,
+  "publication_note": "Original hashes are historical evidence. Three metadata JSON files have absolute path values redacted; original embedded hashes and provenance fingerprints are deliberately retained. Use published hashes for these distributed copies. No scores, ranks, query text, qrels or timing values were changed.",
+  "run_id": "miracl-zh-v1.2-240x5-frozen-a-p104r2-20261216-01",
+  "schema_version": 1
+}

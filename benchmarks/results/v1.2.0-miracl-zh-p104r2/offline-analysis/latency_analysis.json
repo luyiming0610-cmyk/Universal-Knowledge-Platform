@@ -1,0 +1,105 @@
+{
+  "bm25_static_code_audit": {
+    "cache": "corpus() is generation-keyed and cached; invalidation clears it",
+    "filter_path": "where_filters rebuilds a filtered BM25 index when nonempty",
+    "interpretation": "These operations can contribute to observed BM25 latency; no isolated stage timings are available.",
+    "path": "core/keyword_index.py",
+    "query_path": "search() calls get_scores(), sorts all document positions, and tokenizes candidate documents in the final filter",
+    "unmeasured_optimization_claims": "No Top-20/30 latency claim is made."
+  },
+  "limitation": "No stage-level rerank timing is present in per-case results.",
+  "paired_hybrid_rerank_minus_hybrid_rrf": {
+    "all": {
+      "ci95": {
+        "ci95_high": 4359.536023333334,
+        "ci95_low": 3890.9486480208334,
+        "mean": 4083.0353625
+      },
+      "count": 240,
+      "interpretation": "端到端增量耗时；并非纯 Cross-Encoder 耗时",
+      "mean": 4083.0353625,
+      "p50": 4045.8544999999995,
+      "p95": 5286.677000000003
+    },
+    "development": {
+      "ci95": {
+        "ci95_high": 4697.137700208334,
+        "ci95_low": 3825.399507083334,
+        "mean": 4167.471166666667
+      },
+      "count": 120,
+      "interpretation": "端到端增量耗时；并非纯 Cross-Encoder 耗时",
+      "mean": 4167.471166666666,
+      "p50": 4102.3200000000015,
+      "p95": 5282.567299999996
+    },
+    "holdout": {
+      "ci95": {
+        "ci95_high": 4175.926527083332,
+        "ci95_low": 3767.5771891666664,
+        "mean": 3969.772716666667
+      },
+      "count": 60,
+      "interpretation": "端到端增量耗时；并非纯 Cross-Encoder 耗时",
+      "mean": 3969.772716666666,
+      "p50": 3995.4539999999997,
+      "p95": 5194.318300000003
+    },
+    "validation": {
+      "ci95": {
+        "ci95_high": 4250.578713749999,
+        "ci95_low": 3797.2938058333325,
+        "mean": 4027.4263999999994
+      },
+      "count": 60,
+      "interpretation": "端到端增量耗时；并非纯 Cross-Encoder 耗时",
+      "mean": 4027.4264,
+      "p50": 4171.419000000002,
+      "p95": 5356.802349999999
+    }
+  },
+  "per_mode": {
+    "bm25": {
+      "count": 240,
+      "max": 57596.475,
+      "mean": 31605.488445833333,
+      "min": 30327.441,
+      "p50": 31005.423499999997,
+      "p95": 32049.58495
+    },
+    "hybrid_rerank": {
+      "count": 240,
+      "max": 60039.305,
+      "mean": 35756.99644166666,
+      "min": 32514.876,
+      "p50": 35267.425,
+      "p95": 36892.23055
+    },
+    "hybrid_rrf": {
+      "count": 240,
+      "max": 56051.592,
+      "mean": 31673.961079166667,
+      "min": 30313.35,
+      "p50": 31115.877,
+      "p95": 32222.34805
+    },
+    "query_aware_rule_routing": {
+      "count": 240,
+      "max": 55019.988,
+      "mean": 31817.608416666666,
+      "min": 30314.52,
+      "p50": 31055.601000000002,
+      "p95": 32435.57609999999
+    },
+    "vector": {
+      "count": 240,
+      "max": 1736.657,
+      "mean": 285.49288333333334,
+      "min": 248.735,
+      "p50": 272.061,
+      "p95": 299.21930000000003
+    }
+  },
+  "source": "per_case_results.jsonl latency_ms; warmup excluded",
+  "stage_latency_fields": []
+}

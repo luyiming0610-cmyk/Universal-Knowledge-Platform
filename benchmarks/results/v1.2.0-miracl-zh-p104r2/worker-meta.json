@@ -1,0 +1,18 @@
+{
+  "completed_at_utc": "2026-12-16T14:51:23.843888+00:00",
+  "concurrency": 1,
+  "failures": 0,
+  "latency_cache_state": "warm after one mode-specific warm-up query",
+  "llm_calls": 0,
+  "process_rss_bytes": null,
+  "records": 1200,
+  "started_at_utc": "2026-12-16T06:03:06.879632+00:00",
+  "successes": 1200,
+  "warmup_ms": {
+    "bm25": 70081.273,
+    "hybrid_rerank": 39259.592,
+    "hybrid_rrf": 31419.76,
+    "query_aware_rule_routing": 35571.854,
+    "vector": 39732.599
+  }
+}

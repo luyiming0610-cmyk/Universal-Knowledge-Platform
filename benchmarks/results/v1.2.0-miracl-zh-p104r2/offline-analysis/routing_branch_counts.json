@@ -1,0 +1,10 @@
+{
+  "counts": null,
+  "reason": "core.adaptive.choose() depends on core.retriever.tokens(), which uses jieba.lcut; the result artifacts do not record the branch or tokenization output. No runtime tokenizer/model call is permitted in this audit.",
+  "static_branches": [
+    "exact_identifier",
+    "short_query",
+    "semantic_query"
+  ],
+  "status": "NOT RECOVERABLE FROM EXISTING ARTIFACTS"
+}
