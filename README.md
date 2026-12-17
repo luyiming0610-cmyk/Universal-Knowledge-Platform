@@ -1,5 +1,7 @@
 # Universal Knowledge Platform (UKP)
 
+**English** | [简体中文](README.zh-CN.md)
+
 Self-hosted RAG workbench with knowledge lifecycle governance and MCP tool access.
 
 [![Release](https://img.shields.io/github/v/release/luyiming0610-cmyk/Universal-Knowledge-Platform)](https://github.com/luyiming0610-cmyk/Universal-Knowledge-Platform/releases)
